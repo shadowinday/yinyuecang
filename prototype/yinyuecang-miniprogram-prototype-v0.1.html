@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音乐仓 · 微信小程序高保真原型 v0.1（体验版）</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#06060b}
+.stage{
+  --bg:#07070d;--text:#f6f1e7;--muted:#a6a2b8;--dim:#726e88;
+  --gold:#ffc56b;--amber:#ff8a3d;--pink:#ff3d81;--violet:#7b5cff;--cyan:#3ee0ff;
+  --line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.2);
+  --grad:linear-gradient(100deg,#ffd479 0%,#ff9a45 28%,#ff3d81 60%,#8b6bff 100%);
+  --serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  position:relative;padding:18px clamp(12px,2.4vw,26px) 22px;border-radius:18px;
+  background:radial-gradient(900px 420px at 6% -10%,rgba(123,92,255,.28),transparent 62%),radial-gradient(760px 380px at 100% -4%,rgba(255,61,129,.18),transparent 60%),#06060b;
+  color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden;
+}
+.stage :where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.stage ::selection{background:rgba(255,61,129,.45)}
+@keyframes mpspin{to{transform:rotate(360deg)}}
+@keyframes mpping{0%{box-shadow:0 0 0 0 rgba(255,61,129,.7)}100%{box-shadow:0 0 0 8px rgba(255,61,129,0)}}
+@keyframes mpr{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ============ 展示顶栏 ============ */
+.show-bar{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin-bottom:14px}
+.sb-brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:900;font-size:17px;letter-spacing:.06em;white-space:nowrap}
+.sb-mark{width:24px;height:24px;border-radius:50%;background:conic-gradient(from 30deg,#ffc56b,#ff3d81,#7b5cff,#3ee0ff,#ffc56b);position:relative;display:inline-block;animation:mpspin 9s linear infinite}
+.sb-mark::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#06060b}
+.sb-brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sb-sub{font:500 11px var(--sans);color:var(--muted);letter-spacing:.05em}
+.sb-tag{font:700 10.5px var(--mono);color:#15070c;background:var(--grad);padding:4px 9px;border-radius:999px;letter-spacing:.05em;white-space:nowrap}
+.sb-tag.gho{background:none;color:var(--muted);border:1px solid var(--line)}
+.sb-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto;flex:1 1 auto;justify-content:flex-end}
+.sb-tab{font-size:11.5px;padding:5px 10px;border-radius:999px;color:var(--muted);border:1px solid transparent;white-space:nowrap;transition:.2s}
+.sb-tab b{font:600 10px var(--mono);opacity:.55;margin-right:4px}
+.sb-tab:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.sb-tab.on{color:#15070c;background:var(--grad);font-weight:800}
+.sb-tab.on b{opacity:.7}
+@media (max-width:760px){.sb-tabs{margin-left:0;flex-basis:100%;justify-content:flex-start}}
+
+.show-grid{display:flex;gap:24px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.phone-col{flex:0 1 412px;max-width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phone{width:100%;padding:10px;border-radius:56px;background:linear-gradient(160deg,#2c2c38,#0d0d14);box-shadow:0 46px 100px -36px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.13),0 0 80px -34px rgba(123,92,255,.75);position:relative}
+.phone-badge{position:absolute;left:-6px;top:34px;z-index:6;background:var(--grad);color:#15070c;font:800 10px var(--mono);letter-spacing:.06em;padding:4px 10px;border-radius:999px;transform:rotate(-7deg);box-shadow:0 8px 20px -6px rgba(255,61,129,.8)}
+.phone-caption{font-size:11.5px;color:var(--dim);text-align:center;line-height:1.7}
+.side{flex:1 1 280px;max-width:368px;min-width:260px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:900px){.side{max-width:580px;flex-basis:100%}}
+.side-card{border-radius:16px;padding:14px 15px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+.side-card .k{font:700 9.5px var(--mono);letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+.side-card h3{margin:0 0 8px;font-family:var(--serif);font-weight:900;font-size:16px}
+.side-card ol{margin:0;padding:0 0 0 18px;display:grid;gap:6px}
+.side-card li{font-size:12px;color:#d9d4e6;line-height:1.7}
+.side-card li::marker{color:var(--gold);font-family:var(--mono);font-size:11px}
+.side-card li b{color:var(--text)}
+.side-card ul{margin:0;padding:0 0 0 16px;display:grid;gap:5px}
+.side-card ul li::marker{color:var(--gold)}
+.qr-row{display:flex;gap:10px;align-items:center;margin-top:11px;padding-top:11px;border-top:1px dashed rgba(255,255,255,.12)}
+.qr{width:64px;height:64px;border-radius:10px;flex:none;background:#f6f1e7;padding:5px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr);gap:1px}
+.qr i{background:#0b0b10;border-radius:1px}
+.qr i.o{background:transparent}
+.qr-row b{display:block;font-size:12px}
+.qr-row small{display:block;font-size:10.5px;color:var(--dim);line-height:1.65;margin-top:2px}
+.show-foot{margin-top:16px;text-align:center;font-size:11px;color:var(--dim);line-height:1.7}
+
+/* ============ 手机与小程序外壳 ============ */
+.mp{position:relative;width:100%;height:800px;border-radius:46px;overflow:hidden;background:radial-gradient(420px 280px at 88% -4%,rgba(123,92,255,.26),transparent 62%),radial-gradient(360px 240px at -10% 8%,rgba(255,61,129,.15),transparent 60%),#07070d;display:flex;flex-direction:column}
+@media (max-width:460px){.mp{height:720px}}
+.mp-status{flex:none;height:42px;padding:13px 24px 0;display:flex;align-items:center;justify-content:space-between;font:600 13px var(--mono);letter-spacing:.02em;color:#f6f1e7;position:relative;z-index:3}
+.mp-dyn{position:absolute;left:50%;top:11px;transform:translateX(-50%);width:92px;height:23px;border-radius:999px;background:#030306;z-index:4}
+.mp-status .sic{display:flex;gap:5px;align-items:center;font-size:10.5px;letter-spacing:0}
+.mp-nav{flex:none;position:relative;height:46px;display:flex;align-items:center;justify-content:center;padding:0 12px}
+.mp-title{font-size:16.5px;font-weight:700;letter-spacing:.02em;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-back{position:absolute;left:8px;top:5px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:25px;line-height:1;color:var(--text);padding-bottom:4px}
+.mp-back:hover{background:rgba(255,255,255,.07)}
+.mp-back.hidden{visibility:hidden}
+.mp-capsule{position:absolute;right:10px;top:7px;width:86px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:space-evenly;color:var(--text);font-size:12px;font-weight:700}
+.mp-capsule i{width:1px;height:16px;background:rgba(255,255,255,.2)}
+.mp-capsule span:last-child{font-size:15px}
+.mp-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 14px 18px;scrollbar-width:none;position:relative;z-index:2}
+.mp-body::-webkit-scrollbar{display:none}
+.mp-tabbar{flex:none;height:64px;padding:6px 4px 10px;display:flex;border-top:1px solid rgba(255,255,255,.08);background:rgba(8,8,14,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:relative;z-index:3}
+.mp.no-tab .mp-tabbar{display:none}
+.mp-tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--dim);transition:.2s;position:relative;padding-top:2px}
+.mp-tab svg{width:23px;height:23px;display:block}
+.mp-tab.on{color:var(--gold)}
+.mp-tab.on::before{content:"";position:absolute;top:-7px;width:16px;height:2.5px;border-radius:2px;background:var(--grad);box-shadow:0 0 10px rgba(255,197,107,.8)}
+.mp-toast{position:absolute;left:50%;bottom:92px;transform:translate(-50%,12px);z-index:40;max-width:86%;padding:9px 15px;border-radius:18px;background:rgba(22,18,30,.97);border:1px solid rgba(255,197,107,.5);color:var(--text);font-size:12.5px;text-align:center;line-height:1.5;box-shadow:0 16px 36px -12px rgba(0,0,0,.9);opacity:0;pointer-events:none;transition:.3s}
+.mp-toast.show{opacity:1;transform:translate(-50%,0)}
+.mp-toast.warn{border-color:rgba(255,120,120,.65);color:#ffd0d0}
+
+/* ============ 通用小程序组件 ============ */
+.pg{animation:mpr .28s ease both}
+.m-search{display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--dim);font-size:12.5px;margin:2px 0 12px}
+.m-search svg{flex:none;opacity:.7}
+.m-sec{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:20px 0 10px}
+.m-sec h3{margin:0;font-family:var(--serif);font-weight:900;font-size:18.5px;letter-spacing:.01em;line-height:1.3}
+.m-sec .k{display:block;font:700 9.5px var(--mono);letter-spacing:.2em;color:var(--gold);margin-bottom:3px}
+.m-more{color:var(--gold);font-size:12px;white-space:nowrap;padding-bottom:2px}
+.m-chips{display:flex;flex-wrap:wrap;gap:6px}
+.m-chip{padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px;background:rgba(255,255,255,.03);white-space:nowrap;transition:.2s}
+.m-chip.on{color:#16070c;background:var(--grad);border-color:transparent;font-weight:800}
+.m-hscroll{display:flex;gap:10px;overflow-x:auto;margin:0 -14px;padding:2px 14px 8px;scrollbar-width:none}
+.m-hscroll::-webkit-scrollbar{display:none}
+.m-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.04);white-space:nowrap}
+.m-pill.gold{color:var(--gold);border-color:rgba(255,197,107,.42);background:rgba(255,197,107,.08)}
+.m-pill.pink{color:#ff9ab8;border-color:rgba(255,61,129,.45);background:rgba(255,61,129,.1)}
+.m-pill.cyan{color:var(--cyan);border-color:rgba(62,224,255,.4);background:rgba(62,224,255,.08)}
+.m-pill.violet{color:#c3b1ff;border-color:rgba(123,92,255,.5);background:rgba(123,92,255,.12)}
+.m-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;font-weight:700;font-size:13.5px;white-space:nowrap;transition:.2s}
+.m-btn.pri{background:var(--grad);color:#15070c;box-shadow:0 10px 26px -10px rgba(255,61,129,.85)}
+.m-btn.gho{border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text)}
+.m-btn.sm{height:32px;padding:0 13px;font-size:12px}
+.m-btn.on{background:var(--grad);color:#16070c;border-color:transparent}
+.m-btn:active{transform:scale(.97)}
+.m-panel{border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);margin-top:12px}
+.m-label{font:700 10px var(--mono);letter-spacing:.16em;color:var(--gold);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.m-label::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:16px;color:#16070c;flex:none}
+.av-azhe{background:linear-gradient(140deg,#ffd479,#ff8a3d 55%,#ff3d81)}
+.av-xiaoman{background:linear-gradient(140deg,#d9c8ff,#8b6bff 55%,#3e6bff)}
+.av-ashu{background:linear-gradient(140deg,#b8f3ff,#3ee0ff 55%,#3e8bff)}
+.av-chenbo{background:linear-gradient(140deg,#ffe9b0,#ffb347 55%,#d9772a)}
+.av-laok{background:linear-gradient(140deg,#ffb0a0,#ff5f57 55%,#b3140f)}
+.m-empty{padding:18px 12px;text-align:center;color:var(--dim);font-size:12px;border:1px dashed var(--line);border-radius:14px}
+
+/* 唱片盘 */
+.m-disc{position:relative;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 50% 50%,transparent 0 30.5%,rgba(255,255,255,.1) 30.8% 31.4%,transparent 31.8%),repeating-radial-gradient(circle at 50% 50%,#1b1b23 0 1.2px,#0b0b10 1.2px 3.4px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 16px 34px -14px rgba(0,0,0,.95);animation:mpspin 18s linear infinite}
+.m-disc .lab{position:absolute;inset:30.5%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:radial-gradient(circle at 30% 25%,#ffe0a8,#ff9a45 46%,#ff3d81 100%);color:#2a0a12;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.m-disc .lab b{font-family:var(--serif);font-weight:900;font-size:9px;line-height:1.1}
+.m-disc .lab small{font:600 5px var(--mono);letter-spacing:.08em;opacity:.8}
+.m-disc .lab::after{content:"";position:absolute;width:12%;aspect-ratio:1;border-radius:50%;background:#0b0b10}
+.m-disc.lv .lab{background:radial-gradient(circle at 30% 25%,#f0e6ff,#a68cff 46%,#5b3df0 100%);color:#120a2a}
+.m-disc.lc .lab{background:radial-gradient(circle at 30% 25%,#e8fbff,#58d8ff 46%,#2a7dff 100%);color:#04182a}
+.m-disc.lg .lab{background:radial-gradient(circle at 30% 25%,#fff3cf,#ffc56b 46%,#d97a1f 100%);color:#2a1404}
+.m-disc.lr .lab{background:radial-gradient(circle at 30% 25%,#ffe0d0,#ff7a5c 46%,#c9241c 100%);color:#2a0707}
+
+/* 首页 Hero */
+.m-hero{position:relative;margin:2px 0 14px;border-radius:22px;overflow:hidden;padding:15px 14px 14px;background:radial-gradient(260px 180px at 88% 20%,rgba(255,154,69,.4),transparent 70%),radial-gradient(240px 200px at -4% 100%,rgba(123,92,255,.45),transparent 72%),#0e0b18;border:1px solid rgba(255,255,255,.11)}
+.m-hero-top{display:flex;gap:8px;align-items:flex-start}
+.m-hero-copy{flex:1;min-width:0;position:relative;z-index:2}
+.m-hero-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--gold);padding:3px 9px;border-radius:999px;border:1px solid rgba(255,197,107,.35);background:rgba(255,197,107,.07);white-space:nowrap}
+.m-hero-eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--pink);animation:mpping 1.8s ease-out infinite}
+.m-hero h1{margin:9px 0 6px;font-family:var(--serif);font-weight:900;font-size:25px;line-height:1.2;letter-spacing:.01em}
+.m-hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-hero p{margin:0 0 10px;font-size:11px;color:var(--muted);line-height:1.7}
+.m-hero-art{position:relative;width:104px;height:132px;flex:none;z-index:1;margin-top:2px}
+.m-hero-art .m-disc{position:absolute;right:-8px;top:18px;width:92px}
+.m-hero-art .cv{position:absolute;left:0;top:8px;width:84px;transform:rotate(-7deg);filter:drop-shadow(0 12px 18px rgba(0,0,0,.7));--cvt:23px;--cva:6px;--cvn:5px}
+.m-hero-stats{display:flex;gap:16px;margin-top:4px;position:relative;z-index:2}
+.m-hero-stats b{display:block;font:800 16px var(--mono);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.m-hero-stats span{font-size:10px;color:var(--dim)}
+.m-hero-cta{display:flex;gap:7px;margin-top:12px;position:relative;z-index:2;flex-wrap:wrap}
+.m-hero-cta .m-btn{height:36px;padding:0 15px;font-size:12.5px}
+
+/* 店铺卡片（横向滑动） */
+.m-store{width:154px;flex:none;border-radius:16px;padding:9px;background:linear-gradient(165deg,rgba(255,255,255,.085),rgba(255,255,255,.02));border:1px solid var(--line);cursor:pointer}
+.m-store:active{transform:scale(.98)}
+.m-store .mosaic{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:7px;border-radius:11px;background:radial-gradient(circle at 50% 40%,var(--sc,rgba(255,197,107,.35)),transparent 75%),rgba(0,0,0,.32);margin-bottom:8px}
+.m-store .mosaic .cv{--cvt:15px;--cva:0;--cvn:0;padding:7%;border-radius:4px;box-shadow:0 4px 10px -4px rgba(0,0,0,.8)}
+.m-store .mosaic .cv-a,.m-store .mosaic .cv-n,.m-store .mosaic .cv-t{display:none}
+.m-store .sign{font-family:var(--serif);font-weight:900;font-size:14.5px;line-height:1.3;color:var(--sc,var(--gold));text-shadow:0 0 12px var(--sc,rgba(255,197,107,.7))}
+.m-store .motto{font-size:10.5px;color:var(--muted);line-height:1.6;margin:4px 0 8px;height:3.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m-store .foot{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dim);padding-top:7px;border-top:1px dashed rgba(255,255,255,.12)}
+.m-store .foot .av{width:20px;height:20px;font-size:9.5px}
+.m-store .foot b{color:var(--text);font-weight:600}
+
+/* 故事卡片 */
+.m-lead{display:flex;gap:11px;border-radius:18px;padding:11px;background:linear-gradient(140deg,rgba(255,154,69,.14),rgba(255,61,129,.08) 45%,rgba(123,92,255,.12));border:1px solid rgba(255,255,255,.12);cursor:pointer;margin-bottom:10px}
+.m-lead .cv{width:94px;--cvt:22px;--cva:6px;--cvn:5px;transform:rotate(-3deg)}
+.m-lead h4{margin:5px 0 3px;font-family:var(--serif);font-weight:900;font-size:15px;line-height:1.4}
+.m-lead p{margin:0 0 5px;font-size:10.5px;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.m-meta{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--dim);flex-wrap:wrap}
+.m-meta .av{width:18px;height:18px;font-size:9px}
+.m-story{display:flex;gap:10px;padding:10px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;margin-bottom:9px}
+.m-story .cv{width:64px;--cvt:15px;--cva:0;--cvn:0;padding:6%;border-radius:6px}
+.m-story .cv-a,.m-story .cv-n{display:none}
+.m-story h4{margin:4px 0 3px;font-family:var(--serif);font-size:14px;font-weight:900;line-height:1.4}
+.m-story p{margin:0 0 4px;font-size:10.5px;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* 逛：年代/歌手/情绪 */
+.m-browse{border-radius:16px;padding:11px 11px 10px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.015));margin-bottom:9px}
+.m-browse h5{margin:0 0 7px;font-size:11.5px;letter-spacing:.05em;color:var(--text);display:flex;align-items:center;gap:6px}
+.m-browse h5 i{font:600 9px var(--mono);color:var(--gold);letter-spacing:.14em;font-style:normal}
+.m-browse .m-chip{font-size:11px;padding:4px 9px}
+
+/* 活动横幅 */
+.m-event{position:relative;border-radius:18px;padding:13px 14px;overflow:hidden;background:radial-gradient(240px 140px at 90% 16%,rgba(255,154,69,.42),transparent 70%),radial-gradient(220px 140px at 4% 100%,rgba(123,92,255,.42),transparent 70%),#120b16;border:1px solid rgba(255,197,107,.3);margin-top:6px;cursor:pointer}
+.m-event h3{margin:6px 0 5px;font-family:var(--serif);font-weight:900;font-size:17px;line-height:1.35}
+.m-event p{margin:0 0 9px;font-size:11px;color:var(--muted);line-height:1.7}
+
+/* 逛店列表 */
+.m-storerow{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.035);margin-bottom:12px;cursor:pointer}
+.m-storerow .banner{position:relative;height:100px;padding:11px 12px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(220px 120px at 70% 30%,var(--sc,rgba(255,197,107,.5)),transparent 72%),#0d0a14;overflow:hidden}
+.m-storerow .bgcovers{position:absolute;right:8px;top:9px;display:flex;gap:5px;transform:rotate(5deg);opacity:.92}
+.m-storerow .bgcovers .cv{width:44px;--cvt:0;--cva:0;--cvn:0;border-radius:4px;box-shadow:0 6px 14px -6px rgba(0,0,0,.9)}
+.m-storerow .bgcovers .cv-t{display:none}
+.m-storerow .neon{position:relative;z-index:2;font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.05em;color:var(--sc,var(--gold));text-shadow:0 0 8px var(--sc,var(--gold)),0 0 22px var(--sc,var(--gold));line-height:1.25}
+.m-storerow .est{position:relative;z-index:2;font:600 8.5px var(--mono);letter-spacing:.22em;color:var(--muted);margin-top:4px}
+.m-storerow .body{padding:9px 12px 11px}
+.m-storerow .motto{font-size:11.5px;color:var(--muted);line-height:1.65;margin:0 0 8px}
+.m-storerow .row{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--dim)}
+.m-storerow .row .av{width:23px;height:23px;font-size:10px}
+.m-storerow .row b{color:var(--text);font-weight:600}
+.m-storerow .row .go{margin-left:auto;color:var(--gold);white-space:nowrap}
+
+/* 店铺详情 */
+.m-storehero{position:relative;margin:0 -14px;height:128px;overflow:hidden;background:radial-gradient(240px 130px at 50% 46%,var(--tint,rgba(255,160,70,.4)),transparent 74%),linear-gradient(180deg,#100c16,#07070d);border-bottom:1px solid rgba(255,255,255,.08);display:grid;place-items:center}
+.m-storehero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000,transparent 78%);mask-image:radial-gradient(circle at 50% 50%,#000,transparent 78%)}
+.m-storehero .neon{position:relative;z-index:2;font-family:var(--serif);font-weight:900;font-size:23px;letter-spacing:.07em;color:var(--sign,#ffb347);text-shadow:0 0 6px var(--sign,#ffb347),0 0 20px var(--sign,#ffb347),0 0 44px var(--sign,#ffb347);padding:0 14px;text-align:center;line-height:1.2}
+.m-storehero .est{position:absolute;bottom:11px;left:0;right:0;text-align:center;font:600 9px var(--mono);letter-spacing:.24em;color:var(--muted);z-index:2}
+.m-storehero .bgc{position:absolute;width:54px;opacity:.5}
+.m-storehero .bgc.a{left:12px;top:12px;transform:rotate(-12deg)}
+.m-storehero .bgc.b{right:12px;top:12px;transform:rotate(11deg)}
+.m-storehero .bgc .cv{--cvt:0;--cva:0;--cvn:0;border-radius:4px}
+.m-storehero .bgc .cv-t,.m-storehero .bgc .cv-a,.m-storehero .bgc .cv-n{display:none}
+.m-shead{display:flex;align-items:center;gap:10px;margin-top:12px}
+.m-shead .av{width:50px;height:50px;font-size:21px;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 0 0 4px var(--sign,rgba(255,197,107,.45))}
+.m-shead h2{margin:0;font-family:var(--serif);font-weight:900;font-size:17.5px;line-height:1.3}
+.m-shead p{margin:2px 0 0;font-size:11px;color:var(--muted);line-height:1.55}
+.m-smeta{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:10.5px;color:var(--dim);margin:9px 0 9px;align-items:center}
+.m-smeta b{color:var(--gold);font-family:var(--mono)}
+.m-sacts{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:4px}
+.m-wall{display:grid;grid-template-columns:1fr 1fr;gap:14px 11px;padding:2px 0 4px}
+.m-rec{cursor:pointer}
+.m-rec .art{position:relative;margin-bottom:7px;padding-right:2%}
+.m-rec .art .m-disc{position:absolute;right:2%;top:5%;width:78%;z-index:1;transform:translateX(-14%);animation:none;box-shadow:0 10px 22px -10px rgba(0,0,0,.9)}
+.m-rec .art .cv{position:relative;z-index:2;--cvt:25px;--cva:7.5px;--cvn:6.5px}
+.m-rec:active .art .cv{transform:translateY(-2px)}
+.m-rec b{display:block;font-size:12.5px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-rec small{display:block;color:var(--dim);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-rec .tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.m-rec .m-pill{font-size:9.5px;padding:1.5px 7px}
+.m-storytext h3{margin:0 0 8px;font-family:var(--serif);font-weight:900;font-size:16px;line-height:1.55}
+.m-storytext p{margin:0 0 9px;font-size:12px;color:var(--muted);line-height:1.9}
+.m-storytext .sign{text-align:right;color:var(--gold);font-family:var(--serif);font-size:11.5px}
+.m-stickers{display:flex;flex-wrap:wrap;gap:7px}
+.m-stk{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:11.5px;transition:.15s}
+.m-stk b{font:700 10px var(--mono);color:var(--gold)}
+.m-stk:active{transform:scale(.95);border-color:var(--gold)}
+.m-msgform{display:flex;gap:7px;margin:9px 0}
+.m-msgform input{flex:1;min-width:0;height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);outline:none;font-size:12.5px}
+.m-msgform input:focus{border-color:rgba(255,197,107,.55)}
+.m-msg{display:flex;gap:9px;padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:8px}
+.m-msg .av{width:30px;height:30px;font-size:13px}
+.m-msg b{font-size:12px}
+.m-msg small{font-size:10.5px;color:var(--dim)}
+.m-msg p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.7}
+
+/* 专辑详情 */
+.m-albumstage{position:relative;height:204px;margin:2px 0 8px;border-radius:20px;overflow:hidden;background:radial-gradient(200px 160px at 72% 46%,rgba(255,140,80,.35),transparent 72%),radial-gradient(220px 180px at 10% 90%,rgba(123,92,255,.35),transparent 72%),#0c0a15;border:1px solid rgba(255,255,255,.09)}
+.m-albumstage .m-disc{position:absolute;right:14px;top:24px;width:150px}
+.m-albumstage .m-disc .lab b{font-size:14px}
+.m-albumstage .m-disc .lab small{font-size:6px}
+.m-albumstage .bigcv{position:absolute;left:16px;top:26px;width:130px;--cvt:34px;--cva:8px;--cvn:7px;transform:rotate(-5deg);filter:drop-shadow(0 16px 22px rgba(0,0,0,.75));z-index:2}
+.m-atags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.m-album h1{margin:2px 0;font-family:var(--serif);font-weight:900;font-size:31px;line-height:1.15;letter-spacing:.02em}
+.m-album .artist{font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+.m-album .artist span{color:var(--dim);font-family:var(--mono);font-size:11px}
+.m-aacts{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 2px}
+.m-avib{display:flex;gap:5px;margin-top:12px}
+.m-avib i{flex:1;height:3px;border-radius:3px;background:var(--grad);opacity:.85}
+.m-avib i:nth-child(2){opacity:.5}.m-avib i:nth-child(3){opacity:.3}
+.m-quote{margin:0 0 10px;font-family:var(--serif);font-weight:900;font-size:16.5px;line-height:1.55;background:linear-gradient(100deg,#ffe0a8,#ff9a8a 48%,#c7b3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-bodytext p{margin:0 0 9px;font-size:12.5px;color:var(--muted);line-height:1.95}
+.m-bodytext p:first-of-type::first-letter{float:left;font-family:var(--serif);font-size:2.9em;line-height:.9;font-weight:900;padding:3px 7px 0 0;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-hooks{display:grid;gap:9px}
+.m-hook{position:relative;padding:11px 11px 10px 14px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));overflow:hidden}
+.m-hook::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad)}
+.m-hook .hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.m-hook .hd b{font-family:var(--serif);font-size:14.5px;font-weight:900}
+.m-hook .hd small{font-size:10.5px;color:var(--dim)}
+.m-hook .hd .m-pill{margin-left:auto;font-size:9.5px;padding:1.5px 7px}
+.m-hook .q{margin:6px 0 8px;font-family:var(--serif);font-weight:900;font-size:15px;line-height:1.5;background:linear-gradient(100deg,#ffe0a8,#ff9a8a 50%,#c7b3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-hook .q::before{content:"“";color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.m-hook .q::after{content:"”";color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.m-hook .pf{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.m-hook .pf .go{font-size:10px;color:var(--dim);margin-right:1px}
+.m-pf{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03);white-space:nowrap}
+.m-pf i{width:5px;height:5px;border-radius:50%;flex:none}
+.m-pf.qq i{background:#3fd18b}.m-pf.netease i{background:#ff4d4f}.m-pf.apple i{background:#f6f1e7}
+.m-pf:active{background:rgba(255,197,107,.1);border-color:rgba(255,197,107,.5)}
+.m-note{margin-top:10px;padding-top:9px;border-top:1px dashed rgba(255,255,255,.1);font-size:10.5px;color:var(--dim);line-height:1.8}
+.m-cmt{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+.m-cmt:last-child{border:0}
+.m-cmt .top{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.m-cmt .top .av{width:22px;height:22px;font-size:10px}
+.m-cmt .top b{color:var(--text)}
+.m-cmt .top .hf{margin-left:auto;font-size:11px;color:var(--dim);padding:2px 7px;border-radius:999px}
+.m-cmt .top .hf.on{color:var(--pink)}
+.m-cmt p{margin:4px 0 0 28px;font-size:12px;color:var(--muted);line-height:1.75}
+.m-related{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin-bottom:8px;cursor:pointer;text-align:left;width:100%}
+.m-related .cv{width:42px;flex:none;--cvt:11px;--cva:0;--cvn:0;padding:5%;border-radius:5px}
+.m-related .cv-a,.m-related .cv-n{display:none}
+.m-related b{display:block;font-family:var(--serif);font-size:12.5px}
+.m-related small{display:block;font-size:10.5px;color:var(--dim);line-height:1.5}
+.m-related .go{margin-left:auto;color:var(--gold);font-size:10.5px;white-space:nowrap}
+
+/* 音乐故事 / 阅读 */
+.m-mast{padding:8px 2px 4px}
+.m-mast .k{font:700 9.5px var(--mono);letter-spacing:.22em;color:var(--gold)}
+.m-mast h2{margin:6px 0 4px;font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.3;letter-spacing:.02em}
+.m-mast p{margin:0 0 10px;font-size:11.5px;color:var(--muted)}
+.m-article .hero{display:flex;gap:11px;align-items:flex-end;margin:4px 0 8px}
+.m-article .hero .cv{width:94px;--cvt:23px;--cva:6px;--cvn:5px;transform:rotate(-3deg)}
+.m-article h1{margin:0;font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.38}
+.m-article .m-bodytext p{font-size:12.5px;line-height:2.05;color:#ddd8e8;margin:0 0 11px}
+.m-article .m-bodytext p:first-of-type::first-letter{font-size:3.1em;padding:4px 8px 0 0}
+.m-author{display:flex;align-items:center;gap:8px;margin:6px 0 12px;font-size:11.5px;color:var(--dim);flex-wrap:wrap}
+.m-author .av{width:28px;height:28px;font-size:12px}
+.m-author b{color:var(--text)}
+.m-author .go{margin-left:auto;color:var(--gold);font-size:11.5px}
+.m-song{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px;border-radius:14px;border:1px solid rgba(255,197,107,.36);background:rgba(255,197,107,.07);margin:6px 0 14px}
+.m-song .cv{width:44px;flex:none;--cvt:12px;--cva:0;--cvn:0;padding:5%;border-radius:5px}
+.m-song .cv-a,.m-song .cv-n{display:none}
+.m-song b{display:block;font-family:var(--serif);font-size:12.5px}
+.m-song small{display:block;font-size:10.5px;color:var(--muted);line-height:1.5}
+.m-song .go{margin-left:auto;color:var(--gold);font-size:11px;white-space:nowrap}
+
+/* 同好广场 */
+.m-composer{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.045);margin:4px 0 10px;flex-wrap:wrap}
+.m-composer .av{width:30px;height:30px;font-size:13px}
+.m-composer .fake{flex:1;min-width:110px;font-size:11.5px;color:var(--dim);padding:7px 11px;border-radius:999px;background:rgba(0,0,0,.26);border:1px solid var(--line)}
+.m-feed{border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);padding:11px 12px;margin-bottom:9px}
+.m-feed .hd{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.m-feed .hd .av{width:28px;height:28px;font-size:12px}
+.m-feed .hd b{color:var(--text)}
+.m-feed .hd .t{margin-left:auto;font:10px var(--mono);color:var(--dim)}
+.m-feed .bd{margin:8px 0 0 35px}
+.m-feed .bd p{margin:0;font-size:12px;color:#ded9ea;line-height:1.75}
+.m-feed .card{display:flex;align-items:center;gap:9px;width:100%;text-align:left;margin-top:8px;padding:8px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.22)}
+.m-feed .card .cv{width:46px;flex:none;--cvt:12px;--cva:0;--cvn:0;padding:5%;border-radius:5px}
+.m-feed .card .cv-a,.m-feed .card .cv-n{display:none}
+.m-feed .card b{display:block;font-family:var(--serif);font-size:12.5px}
+.m-feed .card small{display:block;font-size:10.5px;color:var(--muted);line-height:1.5}
+.m-feed .acts{display:flex;gap:5px;margin:8px 0 0 35px;flex-wrap:wrap}
+.m-feed .acts button{font-size:11px;color:var(--dim);padding:3px 8px;border-radius:999px}
+.m-feed .acts button.on{color:var(--gold)}
+.m-topics{display:grid;gap:1px}
+.m-topic{display:flex;align-items:center;gap:6px;padding:7px 4px;font-size:12.5px;text-align:left;width:100%}
+.m-topic em{color:var(--pink);font-style:normal}
+.m-topic b{margin-left:auto;font:600 10.5px var(--mono);color:var(--dim)}
+
+/* 线下活动 */
+.m-evposter{position:relative;border-radius:20px;overflow:hidden;padding:14px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(220px 160px at 80% 22%,rgba(255,207,107,.5),transparent 70%),radial-gradient(260px 200px at 8% 100%,rgba(255,61,129,.5),transparent 70%),radial-gradient(200px 160px at 40% 50%,rgba(123,92,255,.4),transparent 70%),#1a0a14;border:1px solid rgba(255,197,107,.3)}
+.m-evposter .m-disc{position:absolute;right:-28px;top:14px;width:150px;opacity:.9;animation-duration:26s}
+.m-evposter .m-disc .lab b{font-size:14px}
+.m-evposter h3{position:relative;z-index:2;margin:7px 0 0;font-family:var(--serif);font-weight:900;font-size:21px;line-height:1.3}
+.m-evposter .when{position:relative;z-index:2;margin-top:8px}
+.m-evposter .date{font:800 22px var(--mono);letter-spacing:.02em;color:#fff}
+.m-evposter .sub{font-size:11px;color:rgba(255,255,255,.85);line-height:1.65;margin-top:4px}
+.m-flow{list-style:none;margin:0;padding:0}
+.m-flow li{display:flex;gap:9px;font-size:12px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.09)}
+.m-flow li:last-child{border:0}
+.m-flow time{font:600 11px var(--mono);color:var(--gold);width:40px;flex:none}
+.m-flow span{color:var(--muted);line-height:1.6}
+.m-flow b{color:var(--text);font-weight:600}
+.m-evcard{border-radius:15px;padding:11px 12px 11px 14px;border:1px solid var(--line);background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.02));margin-bottom:9px;position:relative;overflow:hidden}
+.m-evcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ec,var(--gold))}
+.m-evcard .d{font:700 11px var(--mono);color:var(--ec,var(--gold));letter-spacing:.04em}
+.m-evcard h4{margin:4px 0 4px;font-family:var(--serif);font-size:15px;font-weight:900}
+.m-evcard p{margin:0 0 7px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.m-evcard .f{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim);flex-wrap:wrap}
+.m-evcard .f .av{width:20px;height:20px;font-size:9px}
+.m-future{border:1px dashed rgba(255,255,255,.18);border-radius:13px;padding:11px 12px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.m-future b{font-family:var(--serif);font-size:13px;display:flex;gap:6px;align-items:center}
+.m-future b i{font-style:normal;color:var(--gold)}
+.m-future p{margin:4px 0 0;font-size:11px;color:var(--dim);line-height:1.7}
+
+/* 我的 */
+.m-mehead{display:flex;align-items:center;gap:12px;margin:10px 0 12px}
+.m-mehead .av{width:56px;height:56px;font-size:24px;box-shadow:0 0 0 2px rgba(255,255,255,.14),0 0 0 4px rgba(255,197,107,.45)}
+.m-mehead h2{margin:0;font-family:var(--serif);font-weight:900;font-size:19px}
+.m-mehead p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.m-guest{border-radius:18px;padding:16px 14px;text-align:center;background:radial-gradient(240px 160px at 50% 0%,rgba(255,154,69,.25),transparent 72%),linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,197,107,.3)}
+.m-guest .tag{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:var(--gold);padding:3px 10px;border-radius:999px;border:1px solid rgba(255,197,107,.4);background:rgba(255,197,107,.08)}
+.m-guest h3{margin:9px 0 5px;font-family:var(--serif);font-weight:900;font-size:18px}
+.m-guest p{margin:0 0 12px;font-size:11.5px;color:var(--muted);line-height:1.8}
+.m-list{border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);overflow:hidden;margin-top:10px}
+.m-li{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:12px 13px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}
+.m-li:last-child{border-bottom:0}
+.m-li .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:rgba(255,197,107,.12);color:var(--gold);font-size:13px;flex:none}
+.m-li small{display:block;font-size:10.5px;color:var(--dim);margin-top:1px}
+.m-li .arr{margin-left:auto;color:var(--dim);font-size:14px}
+.m-li b{font-weight:600}
+
+/* 站长登录 */
+.m-auth{margin-top:2px}
+.m-auth .logo-line{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.m-auth .logo-line i{width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#1f1f2a 0 1.5px,#0c0c12 1.5px 3px);box-shadow:0 0 0 1.5px var(--gold),0 0 14px rgba(255,154,69,.6);position:relative}
+.m-auth .logo-line i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:linear-gradient(135deg,#ffc56b,#ff3d81)}
+.m-auth .logo-line b{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.06em}
+.m-auth .logo-line em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-auth h2{margin:0 0 4px;font-family:var(--serif);font-weight:900;font-size:21px}
+.m-auth .sub{margin:0 0 11px;font-size:11.5px;color:var(--muted);line-height:1.75}
+.m-tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:12px}
+.m-tabs button{flex:1;padding:7px 0;border-radius:999px;font-size:12.5px;color:var(--muted)}
+.m-tabs button.on{background:var(--grad);color:#15070c;font-weight:800}
+.m-field{margin-bottom:9px}
+.m-field label{display:block;font-size:11px;color:var(--dim);margin-bottom:4px}
+.m-field input{width:100%;height:42px;padding:0 13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.045);outline:none;font-size:13px;color:var(--text)}
+.m-field input:focus{border-color:rgba(255,197,107,.55);box-shadow:0 0 0 3px rgba(255,197,107,.1)}
+.m-field .hint{font-size:10.5px;color:var(--dim);margin-top:4px;line-height:1.6}
+.m-gatetip{display:none;margin:0 0 10px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,107,107,.45);background:rgba(255,90,90,.08);color:#ffc9c9;font-size:11.5px;line-height:1.7}
+.m-auth.gated .m-gatetip{display:block}
+.m-regonly{display:none}
+.m-auth.reg .m-regonly{display:block}
+.m-auth .agree{display:flex;gap:6px;align-items:flex-start;font-size:10.5px;color:var(--dim);margin:9px 0 10px;line-height:1.6}
+.m-auth .agree input{margin-top:2px;accent-color:#ff8a3d}
+.m-notice{margin-top:9px;padding:8px 10px;border-radius:10px;border:1px dashed rgba(255,197,107,.42);background:rgba(255,197,107,.07);color:#ffe3b8;font-size:10.5px;line-height:1.75}
+
+/* 装修我的店 */
+.m-ed h2{margin:2px 0 4px;font-family:var(--serif);font-weight:900;font-size:20px}
+.m-ed .sub{margin:0 0 10px;font-size:11.5px;color:var(--muted)}
+.m-edsec{padding:12px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.035);margin-bottom:9px}
+.m-edsec .m-label{margin-bottom:8px}
+.m-edsec input[type=text],.m-edsec textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.28);outline:none;font-size:12.5px;line-height:1.7;resize:vertical}
+.m-edsec textarea{min-height:72px}
+.m-edsec input:focus,.m-edsec textarea:focus{border-color:rgba(255,197,107,.55)}
+.m-themes{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.m-theme{padding:8px 6px;border-radius:11px;border:1px solid var(--line);background:rgba(0,0,0,.25);text-align:left}
+.m-theme i{display:block;height:5px;width:50%;border-radius:99px;background:var(--th);box-shadow:0 0 8px var(--th);margin-bottom:6px}
+.m-theme b{display:block;font-size:11px;line-height:1.3}
+.m-theme.on{border-color:var(--th);box-shadow:0 0 0 1px var(--th)}
+.m-edrow{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:10px;background:rgba(255,255,255,.045);border:1px solid var(--line);margin-bottom:5px}
+.m-edrow .cv{width:30px;flex:none;--cvt:9px;--cva:0;--cvn:0;padding:4%;border-radius:4px}
+.m-edrow .cv-a,.m-edrow .cv-n{display:none}
+.m-edrow .nm{flex:1;min-width:0;font-size:11.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-edrow .nm small{display:block;color:var(--dim);font-size:10px}
+.m-edrow button{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);color:var(--muted);font-size:11px;display:grid;place-items:center;flex:none}
+.m-edtray{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.m-edtray .t{position:relative;border-radius:7px}
+.m-edtray .cv{--cvt:11px;--cva:0;--cvn:0;padding:5%;border-radius:5px}
+.m-edtray .cv-a,.m-edtray .cv-n{display:none}
+.m-edtray .t.picked .cv{filter:brightness(.45)}
+.m-edtray .t.picked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:13px}
+.m-preview{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#08080f;margin-bottom:9px}
+.m-preview .pvban{padding:15px 10px 11px;text-align:center;background:radial-gradient(200px 90px at 50% 46%,var(--tint,rgba(255,160,70,.4)),transparent 74%),linear-gradient(180deg,#110d17,#08080f)}
+.m-preview .pvban .neon{font-family:var(--serif);font-weight:900;font-size:17px;color:var(--sign,#ffb347);text-shadow:0 0 6px var(--sign,#ffb347),0 0 16px var(--sign,#ffb347);line-height:1.25;word-break:break-all}
+.m-preview .pvban .est{font:600 8px var(--mono);letter-spacing:.24em;color:var(--muted);margin-top:6px}
+.m-preview .pvbody{padding:9px 10px 10px}
+.m-preview .pvmotto{font-size:11px;color:var(--muted);line-height:1.65;margin:0 0 8px}
+.m-preview .pvwall{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.m-preview .pvwall .cv{--cvt:0;--cva:0;--cvn:0;border-radius:4px}
+.m-preview .pvwall .cv-t{display:none}
+.m-preview .pvfoot{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.1)}
+.m-preview .pvfoot b{color:var(--sign,#ffb347)}
+.m-editbar{display:flex;gap:7px;margin-top:4px}
+.m-editbar .m-btn{flex:1}
+
+/* ============ 程序化唱片封面（与网页版同一套视觉） ============ */
+.cv{--c1:#444;--c2:#111;--ink:#fff;--cvt:18px;--cva:6px;--cvn:5px;position:relative;aspect-ratio:1/1;width:100%;border-radius:7px;overflow:hidden;background:linear-gradient(155deg,var(--c1),var(--c2));color:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:8%;flex:none;box-shadow:0 16px 34px -16px rgba(0,0,0,.9)}
+.cv::before{content:"";position:absolute;inset:0;z-index:0}
+.cv::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(0,0,0,.28) 100%)}
+.cv-t{position:relative;z-index:2;font-family:var(--serif);font-weight:900;font-size:var(--cvt);line-height:1.05;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.35);white-space:nowrap}
+.cv-a{position:relative;z-index:2;font:600 var(--cva)/1.5 var(--mono);letter-spacing:.1em;opacity:.86;margin-top:.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-n{position:absolute;z-index:2;top:7%;left:8%;font:600 var(--cvn)/1 var(--mono);letter-spacing:.18em;opacity:.72;white-space:nowrap}
+.cv-kiss{--c1:#4a0a18;--c2:#b3162f;--ink:#ffe2ad}
+.cv-kiss::before{background:radial-gradient(circle at 70% 27%,#ffd27a 0 15%,rgba(255,150,80,.4) 15.5% 17.5%,transparent 18%),repeating-linear-gradient(100deg,transparent 0 9%,rgba(255,220,160,.07) 9% 9.7%)}
+.cv-lera{--c1:#061a3f;--c2:#0d4f80;--ink:#e9f7ff}
+.cv-lera::before{background:radial-gradient(circle at 50% 62%,#ffd58a 0 9.5%,transparent 10%),linear-gradient(180deg,transparent 0 62%,rgba(255,140,80,.9) 62.2% 63.4%,rgba(255,90,120,.45) 63.6% 65%,transparent 65.2%),repeating-linear-gradient(90deg,transparent 0 13%,rgba(255,255,255,.05) 13% 13.4%)}
+.cv-sky{--c1:#7fb6d9;--c2:#eef6fb;--ink:#0f2a44}
+.cv-sky::before{background:radial-gradient(42% 18% at 18% 30%,rgba(255,255,255,.95),transparent 70%),radial-gradient(52% 20% at 82% 16%,rgba(255,255,255,.8),transparent 70%),radial-gradient(32% 14% at 58% 48%,rgba(255,255,255,.65),transparent 70%)}
+.cv-fantasy{--c1:#ff6a1f;--c2:#b3140f;--ink:#170708}
+.cv-fantasy::before{background:radial-gradient(circle,rgba(20,5,5,.5) 1.05%,transparent 1.35%) 0 0/5.6% 5.6%}
+.cv-sweet{--c1:#f9c9b6;--c2:#ee7f76;--ink:#5a1616}
+.cv-sweet::before{background:radial-gradient(circle at 22% 26%,rgba(255,255,255,.62) 0 3%,transparent 3.3%),radial-gradient(circle at 80% 34%,rgba(255,255,255,.45) 0 2%,transparent 2.3%),radial-gradient(circle at 62% 14%,rgba(255,240,200,.6) 0 4%,transparent 4.3%),radial-gradient(circle at 12% 68%,rgba(110,30,30,.18) 0 5%,transparent 5.4%)}
+.cv-luo{--c1:#151517;--c2:#2c1c18;--ink:#f2e3c8}
+.cv-luo::before{background:linear-gradient(#d8342a,#b8241c) 73% 15%/25% 25% no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.cv-u87{--c1:#0d1012;--c2:#1c2a1e;--ink:#d6ff3f}
+.cv-u87::before{background:repeating-linear-gradient(90deg,rgba(214,255,63,.2) 0 1.1%,transparent 1.1% 6.5%);opacity:.6}
+.cv-foryou{--c1:#ff9a5c;--c2:#5a2a86;--ink:#fff3d6}
+.cv-foryou::before{background:radial-gradient(circle at 74% 28%,#ffe08a 0 17%,rgba(255,190,120,.4) 17.5% 21%,transparent 21.5%),repeating-linear-gradient(180deg,transparent 0 12%,rgba(255,255,255,.12) 12% 12.8%)}
+.cv-cherish{--c1:#2b0f40;--c2:#7a1f78;--ink:#ffe0a0}
+.cv-cherish::before{background:radial-gradient(circle at 74% 30%,transparent 0 19%,rgba(255,215,140,.75) 19.4% 21%,transparent 21.4%),radial-gradient(circle at 74% 30%,rgba(255,190,120,.22) 0 19%,transparent 19.4%)}
+.cv-2000{--c1:#cfe9ff;--c2:#4d8fd6;--ink:#0b2440}
+.cv-2000::before{background:radial-gradient(46% 16% at 66% 26%,rgba(255,255,255,.9),transparent 70%),radial-gradient(36% 13% at 24% 42%,rgba(255,255,255,.6),transparent 70%)}
+.cv-tsai{--c1:#052a2a;--c2:#0f6259;--ink:#ffd98a}
+.cv-tsai::before{background:radial-gradient(circle at 74% 30%,transparent 0 17%,rgba(255,217,138,.6) 17.4% 19%,transparent 19.4% 25%,rgba(255,217,138,.35) 25.4% 27%,transparent 27.4%)}
+.cv-yanzi{--c1:#fff1c2;--c2:#ffb03a;--ink:#2a1a05}
+.cv-yanzi::before{background:radial-gradient(circle at 68% 30%,rgba(255,255,255,.88) 0 16%,transparent 16.5%)}
+code{font-family:var(--mono);font-size:10.5px;color:#ffe3b8;background:rgba(255,197,107,.1);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <header class="show-bar">
+    <div class="sb-brand"><i class="sb-mark"></i>音乐仓 <em>小程序</em><span class="sb-sub">微信小程序 · 高保真原型</span></div>
+    <span class="sb-tag">体验版 v0.1</span>
+    <span class="sb-tag gho">展示模式 · 种子数据</span>
+    <div class="sb-tabs" id="sbTabs"></div>
+  </header>
+  <div class="show-grid">
+    <div class="phone-col">
+      <div class="phone">
+        <span class="phone-badge">体验版 v0.1</span>
+        <div class="mp" id="mp">
+          <div class="mp-status"><span>9:41</span><span class="sic">5G ▂▄▆█ ▮</span></div>
+          <div class="mp-dyn"></div>
+          <div class="mp-nav"><button class="mp-back" id="mpBack" aria-label="返回">‹</button><span class="mp-title" id="mpTitle">音乐仓</span><div class="mp-capsule"><span>···</span><i></i><span id="mpCapsuleClose">◎</span></div></div>
+          <div class="mp-body" id="mpBody"></div>
+          <nav class="mp-tabbar" id="mpTabbar" aria-label="底部导航"></nav>
+          <div class="mp-toast" id="mpToast"></div>
+        </div>
+      </div>
+      <div class="phone-caption">手机端原型：点底部 tabBar 或页面里的卡片 · 站长功能点「开我的店」会被引导到站长登录页（可点「一键站长登录」体验）· 顶部「01–11」切换全部小程序页面</div>
+    </div>
+    <aside class="side">
+      <div class="side-card">
+        <div class="k">TRIAL VERSION · 体验版怎么给别人看</div>
+        <h3>上传 → 设为体验版 → 加体验成员 → 扫码</h3>
+        <ol>
+          <li><b>上传代码</b>：微信开发者工具打开 <code>miniprogram/</code>，点「上传」，填版本号与备注。</li>
+          <li><b>设为体验版</b>：微信公众平台「版本管理 → 开发版本」点「设为体验版」。<b>体验版免审核</b>；同一时间只有一份，重新上传并设为体验版即覆盖。</li>
+          <li><b>添加体验成员</b>：「成员管理 → 体验成员」填对方微信号（人数上限以公众平台页面为准）。</li>
+          <li><b>扫码体验</b>：体验成员扫体验版二维码即可打开；非体验成员打不开，也不会被公开搜索到。</li>
+        </ol>
+        <div class="qr-row"><div class="qr" id="qr"></div><div><b>体验版二维码</b><small>由公众平台在「设为体验版」后生成，贴在简历 / 作品集里即可让面试官扫。</small></div></div>
+      </div>
+      <div class="side-card">
+        <div class="k">DIFF · 小程序版与网页版的差异</div>
+        <ul>
+          <li><b>5 个底部 tab</b>：发现 / 逛店 / 故事 / 同好 / 我的；唱片店、专辑、故事阅读、活动、站长登录、装修为二级页。</li>
+          <li><b>两种数据模式</b>：体验版默认「展示模式」（种子数据打包进小程序、无需后端，随时随地能看）；「完整模式」在站长电脑同 Wi-Fi 演示时连本机 FastAPI（局域网 http 直连，需后端绑定 0.0.0.0）。</li>
+          <li><b>去听整首</b>：小程序不能打开外部 App 或网页 → 点 QQ 音乐 / 网易云音乐 / Apple Music 复制「歌名 歌手」并提示去对应 App 搜索；站内无音频文件。</li>
+          <li><b>站长登录</b>：复用网站同一套 FastAPI + SQLite；仅站长邮箱 shadowinday@163.com + 邀请码注册一次后关闭；不做微信一键登录（二期可选）。</li>
+          <li><b>技术</b>：原生小程序（WXML / WXSS / JS），代码放仓库 <code>miniprogram/</code>；无外部图片、字体、CDN，封面程序化生成（主包 ≤ 2MB）。</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="k">NOTE · 类目与上线边界</div>
+        <ul>
+          <li>个人主体可免费注册小程序，但个人可选类目不含「社交-社区 / 文娱-音乐」——<b>只设体验版给别人看、不提交审核，不受此限</b>。</li>
+          <li>以后要正式发布：需企业 / 个体工商户主体 + 对应类目 + UGC 内容安全审核，本期不做。</li>
+          <li>内容边界同网站：无价格 / 无交易 / 无音频；评论 + 贴纸；活动仅预告与意向登记；无入页特效。</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+  <footer class="show-foot">音乐仓微信小程序原型 v0.1 · 依据《音乐仓首期网站需求文档 v1.4.1》与《音乐仓微信小程序版 PRD v1.5》· 仅站长本人可登录 · 站内无音频、无价格交易</footer>
+</div>
+<script>
+
+(function(){
+'use strict';
+const $ = function(s,r){return (r||document).querySelector(s)};
+const $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+const fmt = function(n){return Number(n).toLocaleString('en-US')};
+
+/* ================= 数据：专辑 ================= */
+const ALBUMS = {
+  kiss:{title:'吻别',ct:'吻别',artist:'张学友',year:1993,label:'宝丽金',media:'黑胶',region:'华语',edition:'港版首版 · 黑胶 LP',condition:'封套 85 新 · 唱片 92 新',status:'只陈列',cover:'cv-kiss',lab:'',store:'azhe',tags:['华语经典','90s','镇店之宝'],likes:2481,stickers:1206,
+    quote:'他把歌留在了音响里，我把这张碟留在了店里。',
+    story:['这是我爸留下的唯一一张他自己买的专辑。1993 年它刚出的时候，他咬着牙花掉小半个月工资，把它从音像店带回了家。后来每个星期天早上，我家那台老音响都会准时响起《吻别》，然后我妈在厨房里喊：小一点声。','2019 年他走了。这张碟的盒脊有点裂，歌词本被他翻得起了毛边。我没舍得卖，把它摆在店里最显眼的地方——不卖，只想让路过的人知道，有个人曾经这样认真地爱过一首歌。如果你也听过，就在留言板跟我说说你爸的歌吧。'],
+    tracks:['吻别','情网','一路上有你','秋意浓','你给我的爱最多','明日世界终结时'],
+    comments:[{who:'小满',av:'av-xiaoman',store:'小满的午夜电台',text:'路过你的店，被这张《吻别》留住了。我爸当年也有一盘，后来被我妈借给邻居，再也没还回来。',time:'2 小时前',likes:36},{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'听到第一句就想起我爸的车载音响。那时候不懂歌词，只记得他跟着哼的样子。',time:'昨天',likes:21}]},
+  lera:{title:'乐与怒',ct:'乐与怒',artist:'Beyond',year:1993,label:'华纳唱片',media:'卡带',region:'华语',edition:'港版原版卡带 · 带歌词折页',condition:'90 新 · A 面轻微掉磁',status:'可交流',cover:'cv-lera',lab:'',store:'azhe',tags:['华语经典','90s','粤语','摇滚'],likes:1902,stickers:843,
+    quote:'课桌上刻下「海阔天空」的那年，我们以为自由就在高考后面。',
+    story:['高三那年，同桌老周有一台银色的随身听。晚自习下课，我们一人一只耳机，在操场上绕圈，把《海阔天空》听了一遍又一遍。他说等考上大学，一定要去广州听一场 live。','后来他真的去了南方，临走把这盘卡带塞给我：等你来广州，我带你去。十几年过去，我去了很多次广州，live 也听了不少，但这盘港版原版带，我还是留在了店里。A 面有点掉磁，可那句「原谅我这一生不羁放纵爱自由」一出来，还是会起鸡皮疙瘩。'],
+    tracks:['海阔天空','爸爸妈妈','长城','农民','不可一世','遥远的 Paradise'],
+    comments:[{who:'老K',av:'av-laok',store:'老K的摇滚修理铺',text:'掉磁的卡带才有灵魂。我这台的压带轮还能转，改天拿来我帮你保养。',time:'3 小时前',likes:44},{who:'陈伯',av:'av-chenbo',store:'陈伯的留声机',text:'年轻人听的是歌，我们听的是那股气。好。',time:'昨天',likes:17}]},
+  sky:{title:'天空',ct:'天空',artist:'王菲',year:1994,label:'新艺宝 · 福茂',media:'黑胶',region:'华语',edition:'台湾版黑胶 · 首批压片',condition:'92 新 · 封套轻微褪色',status:'只陈列',cover:'cv-sky',lab:'lab-violet',store:'xiaoman',tags:['华语经典','90s','粤语','深夜'],likes:2210,stickers:1056,
+    quote:'王菲一开口，整座城市的灯都替我关了。',
+    story:['做电台夜班编辑的第三年，我开始整夜整夜地失眠。凌晨两点下了节目，回到出租屋，房间里安静得能听见冰箱的声音。那段时间，随身听里永远循环着《天空》，王菲的声音一出来，好像整座城市的灯都替我关了。','这张台版黑胶是去年在旧货市场淘的，花了一整个下午。封套有点褪色，但王菲靠在窗边的那张照片还是清清冷冷的。现在每到下雨的夜里，我都会把它抽出来放在唱机上——不一定播放，光是看着它转，就觉得安心。'],
+    tracks:['天空','棋子','矜持','不变','誓言','挣脱'],
+    comments:[{who:'陈伯',av:'av-chenbo',store:'陈伯的留声机',text:'每张唱片都有自己的时区。《天空》这样的歌，要在夜深人静的时候听。',time:'1 小时前',likes:58},{who:'阿哲',av:'av-azhe',store:'阿哲的旧时光唱片行',text:'「我反正闲着也是闲着」——当年不懂这句话，后来才懂。',time:'昨天',likes:25}]},
+  fantasy:{title:'范特西',ct:'范特西',artist:'周杰伦',year:2001,label:'阿尔发音乐',media:'CD',region:'华语',edition:'台湾版 CD · 带塑封',condition:'98 新 · 几乎全新',status:'只陈列',cover:'cv-fantasy',lab:'lab-gold',store:'ashu',tags:['华语经典','00s','千禧年'],likes:2064,stickers:978,
+    quote:'复读机里转着的不只是磁带，是 2001 年的整个初二。',
+    story:['2001 年，我初二。同桌有一台复读机，名义上用来听英语，实际上大部分时间在放《范特西》。班主任没收过一次，我们全班在操场上给她合唱《简单爱》，她红着脸把复读机还了回来。','去年在广州的一家二手店看到这张台版，封面居然还带着当年的塑封，我连价都没还就拿下了。现在它放在店里最顺手的位置，来的人一进门就能看见。'],
+    tracks:['爱在西元前','简单爱','忍者','开不了口','上海一九四三','双截棍','安静'],
+    comments:[{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'这张就是本店的镇店之宝，欢迎来广州亲眼看。',time:'2 小时前',likes:31},{who:'小满',av:'av-xiaoman',store:'小满的午夜电台',text:'《安静》前奏的钢琴，是我整个初中的闹钟。',time:'昨天',likes:19}]},
+  sweet:{title:'甜蜜蜜',ct:'甜蜜蜜',artist:'邓丽君',year:1979,label:'丽风 · 宝丽金',media:'黑胶',region:'华语',edition:'香港版黑胶 · 原版封套',condition:'88 新 · 有岁月痕迹 · 播放正常',status:'可交流',cover:'cv-sweet',lab:'lab-gold',store:'chenbo',tags:['华语经典','70s','年代记忆'],likes:1688,stickers:712,
+    quote:'那时候，一台收音机就能装下整个海峡。',
+    story:['我今年六十二，在泉州。八十年代那会儿，夜里要把收音机贴在耳边，一点一点拧，才能从短波里找到她的歌。第一次听见邓丽君，像有人隔着海，轻声问你吃过饭没有。','这张黑胶跟了我三十多年，封套有些旧了，唱片播放正常。放在店里，谁来我都愿意放给他听。真要交流给懂她的人也行——价格不谈，只在留言里聊歌。'],
+    tracks:['甜蜜蜜','月亮代表我的心','何日君再来','小城故事','但愿人长久'],
+    comments:[{who:'阿哲',av:'av-azhe',store:'阿哲的旧时光唱片行',text:'陈伯的店我去过，留声机一开，整条街都慢了半拍。',time:'3 天前',likes:92},{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'「歌还是老的好」，在陈伯店里听到这句，记到现在。',time:'4 天前',likes:27}]},
+  luo:{title:'之乎者也',ct:'之乎者也',artist:'罗大佑',year:1982,label:'滚石唱片',media:'卡带',region:'华语',edition:'台湾首版卡带 · 封面有旧主字迹',condition:'90 新 · 歌词纸泛黄',status:'只陈列',cover:'cv-luo',lab:'lab-red',store:'azhe',tags:['华语经典','80s','时代'],likes:1420,stickers:604,
+    quote:'二十岁听不懂罗大佑，听懂的时候已经回不去了。',
+    story:['大学时在旧书店淘到的，封面被前任主人用圆珠笔写了「1994.6」。那年夏天我第一次离开家，坐上绿皮火车去北方念书，车厢里反复放着《鹿港小镇》。','「台北不是我的家，我的家乡没有霓虹灯」——我们这代人也是一样，从小镇一路挤进大城市。现在偶尔把它拿出来，歌词纸已经发黄，但每个字都还清晰。'],
+    tracks:['鹿港小镇','恋曲1980','童年','之乎者也','光阴的故事','亚细亚的孤儿','错误'],
+    comments:[{who:'老K',av:'av-laok',store:'老K的摇滚修理铺',text:'八十年代的卡带，按键按下去那声「咔」，比什么都真。',time:'5 小时前',likes:38},{who:'陈伯',av:'av-chenbo',store:'陈伯的留声机',text:'歌里唱的，我们都经历过。',time:'昨天',likes:22}]},
+  u87:{title:'U87',ct:'U87',artist:'陈奕迅',year:2005,label:'新艺宝',media:'CD',region:'华语',edition:'港版 CD · 完整歌词本',condition:'97 新',status:'可交流',cover:'cv-u87',lab:'lab-cyan',store:'azhe',tags:['华语经典','00s','粤语'],likes:1311,stickers:588,
+    quote:'《浮夸》唱的是他，也是那个不敢大声说话的我们。',
+    story:['大学宿舍熄灯以后，室友阿宇会搬出他那台破音箱，循环《浮夸》，整层楼都跟着嚎。那是 2005 年，这张港版 CD 是他去香港交流时带回来的。','毕业那天，他把碟塞进我的行李箱：「送你了，反正你比我更需要。」后来他去了另一座城市，红馆的票我们俩谁也没抢到过。这张是我后来自己又收的一张，多出来的，想给它找个同样听懂的人——留言板聊，请我喝杯咖啡就行。'],
+    tracks:['浮夸','夕阳无限好','葡萄成熟时','阿牛','不良嗜好','怕死'],
+    comments:[{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'「那年十八，母校舞会，站着如喽啰」——谁没当过喽啰呢。',time:'6 小时前',likes:66},{who:'小满',av:'av-xiaoman',store:'小满的午夜电台',text:'《夕阳无限好》，在多云转晴的傍晚听最合适。',time:'昨天',likes:14}]},
+  foryou:{title:'FOR YOU',ct:'FOR YOU',artist:'山下达郎',year:1982,label:'AIR RECORDS',media:'黑胶',region:'海外',edition:'日版黑胶 · 中古盘',condition:'93 新 · 封套轻微边角磨损',status:'只陈列',cover:'cv-foryou',lab:'lab-gold',store:'xiaoman',tags:['海外作品','80s','City Pop'],likes:1176,stickers:521,
+    quote:'夏夜、高架桥、没关紧的车窗——City Pop 是给城市人的一颗糖。',
+    story:['第一次听到《SPARKLE》，是在凌晨下班的出租车上。司机师傅放着这首歌，窗外高架桥的灯一排排向后退，那一刻我觉得这座城市好像也没那么冷。','后来托去日本的朋友，从中古店带回了这张日版黑胶。封面有一点旧，唱片很干净。店里专门留了一个格子放海外作品——好音乐不分海。'],
+    tracks:['SPARKLE','MUSIC BOOK','LOVE TALKIN\'','HEY REPORTER!','LADY BLUE','FOR YOU'],
+    comments:[{who:'阿哲',av:'av-azhe',store:'阿哲的旧时光唱片行',text:'在店里放过一次，下午的阳光突然就有了声音。',time:'4 小时前',likes:29},{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'City Pop 永远和夏天、汽水、没写完的作业绑在一起。',time:'昨天',likes:12}]},
+  cherish:{title:'宠爱',ct:'宠爱',artist:'张国荣',year:1995,label:'滚石唱片',media:'CD',region:'华语',edition:'港版 CD · 封套一角有贴纸',condition:'94 新',status:'可交流',cover:'cv-cherish',lab:'lab-violet',store:'azhe',tags:['华语经典','90s','粤语','想念'],likes:1594,stickers:733,
+    quote:'哥哥的温柔，是隔了三十年依然会烫手的那种。',
+    story:['我妈是张国荣的影迷。这张《宠爱》是她结婚时朋友送的礼物，封套一角还贴着她当年最喜欢的贴纸。','以前每天做早饭， 《当爱已成往事》前奏一响起，她就会停下手里的活，站在厨房门口听完那一段。后来我开了店，她翻出这张碟交给我：「放你那儿吧，让年轻人也听听。」'],
+    tracks:['当爱已成往事','追','深情相拥','夜半歌声','今生今世','一辈子失去了你'],
+    comments:[{who:'小满',av:'av-xiaoman',store:'小满的午夜电台',text:'《追》的前奏一出来，眼眶就热了。谢谢阿姨的收藏。',time:'3 小时前',likes:47},{who:'老K',av:'av-laok',store:'老K的摇滚修理铺',text:'这张碟的品相，对得起那个年代。',time:'昨天',likes:15}]},
+  '2000':{title:'我去2000年',ct:'2000',artist:'朴树',year:1999,label:'麦田音乐',media:'卡带',region:'华语',edition:'内地首版卡带',condition:'91 新 · A 面转动略慢',status:'只陈列',cover:'cv-2000',lab:'lab-cyan',store:'azhe',tags:['华语经典','90s','千禧年'],likes:1088,stickers:472,
+    quote:'朴树的 1999，是一代人的合上书页。',
+    story:['中考前，表哥把随身听借给我，说听着这个就不紧张了。那天放学，我在操场的台阶上听完了《那些花儿》，夕阳把教学楼照成橘色。','卡带是内地首版，A 面转得有点慢，但《白桦林》的吉他声一响，我依然能回到那个夏天。那年我们都以为 2000 年来了，一切就会不一样。'],
+    tracks:['那些花儿','白桦林','我去2000年','别，千万别','New Boy','妈妈，我……'],
+    comments:[{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'「她们已经被风吹走，散落在天涯。」',time:'昨天',likes:33}]},
+  tsai:{title:'民歌蔡琴',ct:'民歌蔡琴',artist:'蔡琴',year:1996,label:'点将唱片',media:'黑胶',region:'华语',edition:'台湾点将首版 · 黑胶',condition:'93 新',status:'可交流',cover:'cv-tsai',lab:'lab-gold',store:'azhe',tags:['华语经典','90s','发烧人声'],likes:964,stickers:418,
+    quote:'《被遗忘的时光》一响，时间就有了形状。',
+    story:['发烧友都知道这张碟。我爸那台老音响试音的时候，放的第一首永远是《被遗忘的时光》。他眯着眼睛说：「听，蔡琴在跟你说话。」','后来我在唱片展上收了一张点将首版黑胶，才明白什么叫声音的厚度。多出来一张，转给有缘人，留言板聊。'],
+    tracks:['被遗忘的时光','出塞曲','你的眼神','恰似你的温柔','渡口','抉择'],
+    comments:[{who:'陈伯',av:'av-chenbo',store:'陈伯的留声机',text:'「是谁在敲打我窗」，好碟。',time:'2 天前',likes:26}]},
+  yanzi:{title:'天黑黑',ct:'天黑黑',artist:'孙燕姿',year:2000,label:'华纳音乐',media:'CD',region:'华语',edition:'内地引进版 CD',condition:'95 新',status:'只陈列',cover:'cv-yanzi',lab:'lab-gold',store:'azhe',tags:['华语经典','00s','千禧年'],likes:1012,stickers:463,
+    quote:'天黑黑，欲落雨——外婆的歌，唱到了后来的我们。',
+    story:['2000 年，孙燕姿穿着白 T 恤站在海边。那时候还没有「出道即巅峰」这个词，只是全班的随身听里，都有一首《天黑黑》。','这张内地引进版是大学社团的学姐毕业时送的。她说：「以后想哭的时候听一遍。」我在店里给它留了一个位置，提醒自己：想哭就哭吧。'],
+    tracks:['天黑黑','爱情证书','超快感','浓眉毛','终于','很好'],
+    comments:[{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'「我爱上让我奋不顾身的一个人」——当年以为是爱情，后来才知道是生活。',time:'昨天',likes:24}]}
+};
+
+/* ================= 数据：唱片店 ================= */
+const STORES = {
+  azhe:{name:'阿哲的旧时光唱片行',owner:'阿哲',av:'av-azhe',initial:'哲',age:'34 岁',city:'上海',est:'2026',since:'2026 年 3 月开店',code:'NO.0117',sign:'#ffb347',tint:'rgba(255,160,70,.38)',
+    motto:'“把 90 年代的声音，留给还愿意按下播放键的人。”',stickers:342,
+    albums:['kiss','lera','sky','fantasy','u87','luo','sweet','cherish','2000','tsai','yanzi','foryou'],
+    storyQ:'“我爸走后，我把他的卡带全搬来了。”',
+    storyP:['店里的第一面墙，是我爸留下的。他走后的那个冬天，我在老房子的储物间里翻出三只纸箱：卡带、CD，还有一台早就转不动的随身听。每一盘盒脊上，都有他用圆珠笔写下的年份。','我舍不得扔，也舍不得卖。索性租下这间小铺子，把它们一张张擦干净、摆上墙。后来，来逛的人也开始把自己的唱片带来，讲他们的故事。这家店，就不只是我的了。'],
+    storySign:'—— 阿哲，写于 2026 年春天'},
+  xiaoman:{name:'小满的午夜电台',owner:'小满',av:'av-xiaoman',initial:'满',age:'29 岁',city:'成都',est:'2026',since:'2026 年 4 月开店',code:'NO.0231',sign:'#b18cff',tint:'rgba(123,92,255,.42)',
+    motto:'“凌晨一点以后，这里只放慢歌。”',stickers:268,
+    albums:['sky','foryou','kiss','tsai'],
+    storyQ:'“失眠的人，需要一盏不刺眼的灯。”',
+    storyP:['我是电台夜班编辑。每天晚上下了节目，城市安静下来，总有听众给我留言说睡不着。我想，那就开一家线上的唱片店吧。','把那些陪我熬过夜的唱片放在墙上，谁路过都可以进来坐一会儿。不用说话，听歌就好。'],
+    storySign:'—— 小满，写于 2026 年夏夜'},
+  ashu:{name:'阿树的千禧年杂货铺',owner:'阿树',av:'av-ashu',initial:'树',age:'31 岁',city:'广州',est:'2026',since:'2026 年 5 月开店',code:'NO.0315',sign:'#3ee0ff',tint:'rgba(62,224,255,.32)',
+    motto:'“把 2000 年的夏天，连同塑封一起留住。”',stickers:214,
+    albums:['fantasy','yanzi','u87','2000'],
+    storyQ:'“2000 年，我们都以为未来会闪闪发光。”',
+    storyP:['我是个收集癖。复读机、干脆面卡片、塑封都还在的 CD——只要是千禧年前后的东西，我都舍不得丢。','这家店是我给自己找的一个借口：把它们摆出来，让路过的人也想起自己十几岁时，曾经那么期待过一个新世纪。'],
+    storySign:'—— 阿树，写于 2026 年夏天'},
+  chenbo:{name:'陈伯的留声机',owner:'陈伯',av:'av-chenbo',initial:'伯',age:'62 岁',city:'泉州',est:'2026',since:'2026 年 2 月开店',code:'NO.0042',sign:'#ffcf6b',tint:'rgba(255,207,107,.34)',
+    motto:'“歌还是老的好，人还是旧的好。”',stickers:389,
+    albums:['sweet','tsai','cherish','kiss'],
+    storyQ:'“这台留声机，比店里好多客人的年纪都大。”',
+    storyP:['我今年六十二，在泉州住了大半辈子。年轻时用收音机偷偷听邓丽君，后来攒钱买了留声机，一用就是三十多年。','店是孙女帮我开的，说现在年轻人都上网逛店。也好，谁想听老歌，随时来，我放给他听。'],
+    storySign:'—— 陈伯，写于 2026 年元宵'},
+  laok:{name:'老K的摇滚修理铺',owner:'老K',av:'av-laok',initial:'K',age:'38 岁',city:'北京',est:'2026',since:'2026 年 6 月开店',code:'NO.0408',sign:'#ff5f6d',tint:'rgba(255,95,109,.36)',
+    motto:'“唱片会旧，脾气不会。”',stickers:176,
+    albums:['luo','lera','foryou','2000'],
+    storyQ:'“修了半辈子机器，后来发现有些东西修不好。”',
+    storyP:['我修随身听、修音箱、修一切老家伙。修着修着发现，很多人拿来修的其实不是机器，是一段舍不得放手的记忆。','所以我就顺手也「修」起了唱片店——把它们摆出来，放上合适的曲子。'],
+    storySign:'—— 老K，写于 2026 年秋天'}
+};
+const STORE_ORDER = ['azhe','xiaoman','ashu','chenbo','laok'];
+
+/* ================= 数据：故事 ================= */
+const TOPICS = [{k:'all',label:'全部'},{k:'dad',label:'# 我爸的磁带'},{k:'cry',label:'# 第一次听哭'},{k:'night',label:'# 深夜'},{k:'y2k',label:'# 千禧年'},{k:'oversea',label:'# 海外寻宝'},{k:'era',label:'# 时代'}];
+const STORIES = [
+  {id:'s1',title:'我爸走后，我把他的卡带全搬来了',topic:'dad',topicLabel:'#我爸的磁带',author:'阿哲',av:'av-azhe',storeId:'azhe',store:'阿哲的旧时光唱片行',album:'kiss',likes:1286,cmts:86,mins:4,date:'2026.12.18',
+    excerpt:'他走后的那个冬天，我在老房子里翻出三只纸箱。每一盘盒脊上，都有他用圆珠笔写下的年份。我舍不得扔，也舍不得卖，索性开了一家店。',
+    body:['我爸不是个爱说话的人。他这辈子最大的爱好，就是那台老音响。每个星期天早上，他会把《吻别》放得整条楼道都听得见，然后我妈在厨房里喊：小一点声。','他走后的那个冬天，我在老房子里整理遗物，翻出三只纸箱：卡带、CD，还有一台早就转不动的随身听。每一盘盒脊上，都有他用圆珠笔写下的年份。1993、1994、1996……字歪歪扭扭的，却一笔一划。','我原本只想找个地方把它们放好。后来想想，不如开一家店吧，把它们一张张擦干净，摆上墙，让路过的人也能看见。开店那天，我把《吻别》放在最显眼的位置，用我爸的音响放了一遍。','现在店里有了很多别人的唱片、别人的故事。可每次看到那张《吻别》，我还是会想起他哼歌时眯着眼睛的样子。如果你也听过，欢迎在留言板跟我说说你爸的歌。']},
+  {id:'s2',title:'高考前最后一晚，操场上的《海阔天空》',topic:'cry',topicLabel:'#第一次听哭',author:'阿哲',av:'av-azhe',storeId:'azhe',store:'阿哲的旧时光唱片行',album:'lera',likes:964,cmts:121,mins:3,date:'2026.12.10',
+    excerpt:'晚自习下课，我和同桌一人一只耳机，在操场上绕了一圈又一圈。他说等考上大学，一定要去广州听一场 live。',
+    body:['高三那年的六月，热得睡不着。晚自习下课铃一响，老周从口袋里掏出那台银色随身听，分我一只耳机。','我们沿着操场的跑道走了一圈又一圈，《海阔天空》也循环了一遍又一遍。走到第三圈的时候，他忽然说：等考上大学，我一定要去广州，听一场他们的 live。我说好啊，到时候你带我。','后来他真的去了广州。再后来，我们在不同的城市忙着自己的生活。那盘卡带，他临走时塞给了我。','前几天在店里放起这首歌，一个来逛店的男生站在唱片墙前，安安静静地听完了整整一首。他走的时候说：谢谢老板。我忽然觉得，那个夏天其实一直没走远。']},
+  {id:'s3',title:'失眠的第 37 个夜里，王菲替我关了灯',topic:'night',topicLabel:'#深夜',author:'小满',av:'av-xiaoman',storeId:'xiaoman',store:'小满的午夜电台',album:'sky',likes:1024,cmts:86,mins:4,date:'2026.12.14',
+    excerpt:'凌晨两点下了节目，房间里安静得能听见冰箱的声音。那段时间，随身听里永远循环着《天空》。',
+    body:['做电台夜班编辑的第三年，我开始整夜整夜地失眠。凌晨两点下了节目，回到出租屋，窗外的城市终于安静下来，安静得能听见冰箱的声音。','那段时间，随身听里永远循环着《天空》。王菲的声音一出来，好像整座城市的灯都替我关了。我不再数羊，也不再数自己还剩几个小时能睡，只是听。','后来在旧货市场淘到这张台版黑胶，花了一整个下午。封套有点褪色，但王菲靠在窗边的那张照片，还是清清冷冷的，像凌晨一点半。','现在每个下雨的夜里，我都会把它抽出来放在唱机上。不一定播放，光是看着它转，就觉得安心。如果你也睡不着，欢迎来我的店里坐坐，这里只放慢歌。']},
+  {id:'s4',title:'复读机、同桌和你：2001 年的范特西',topic:'y2k',topicLabel:'#千禧年',author:'阿树',av:'av-ashu',storeId:'ashu',store:'阿树的千禧年杂货铺',album:'fantasy',likes:876,cmts:64,mins:3,date:'2026.12.06',
+    excerpt:'复读机名义上用来听英语，实际上大部分时间在放《范特西》。班主任收了三次，我们在操场上唱歌给她听。',
+    body:['2001 年，我读初二。同桌阿珊有一台复读机，她爸买来让她练英语听力，实际上那里面转得最多的，是一盘翻录的《范特西》。','上课偷偷听，下课光明正大地听。班主任没收过一次，我们全班在操场上给她合唱《简单爱》，她红着脸把复读机还了回来，说：下不为例。','毕业那天，阿珊在我的同学录上写：安静的时候听《安静》。后来我们去了不同的高中，再没见过。','去年我在广州一家二手店看到这张台版，封面居然还带着塑封。我站在货架前看了很久，把它带回了家。现在它放在我店里最顺手的位置——好像那个夏天，只要按下播放键，就还能再回来一次。']},
+  {id:'s5',title:'在东京中古店，我替夏夜找到了一张 FOR YOU',topic:'oversea',topicLabel:'#海外寻宝',author:'小满',av:'av-xiaoman',storeId:'xiaoman',store:'小满的午夜电台',album:'foryou',likes:732,cmts:52,mins:3,date:'2026.11.29',
+    excerpt:'第一次听到《SPARKLE》，是在凌晨下班的出租车上。窗外高架桥的灯一排排向后退，我突然觉得，这座城市好像也没那么冷。',
+    body:['第一次听到《SPARKLE》，是在凌晨下班的出租车上。司机师傅随手放着歌，窗外高架桥的灯一排排向后退，那天我刚被听众在节目里说「声音好温柔」，开心了一整晚。','后来托去日本玩的朋友，专门去中古店帮我找这张《FOR YOU》。她发来好几张照片让我挑，我选了一张封套边角有点磨的——老板说那是被谁真心听过很多遍的痕迹。','送到那天，我在直播间放了整张唱片。有听众留言：主播，我好像闻到了汽水的味道。','我想，好音乐从来不分海。我的唱片墙上一直留着一个格子给它，也留给所有路过这座城市、需要一点甜的人。']},
+  {id:'s6',title:'罗大佑的旧卡带，和我坐过的绿皮火车',topic:'era',topicLabel:'#时代',author:'老K',av:'av-laok',storeId:'laok',store:'老K的摇滚修理铺',album:'luo',likes:653,cmts:41,mins:4,date:'2026.11.20',
+    excerpt:'封面被前任主人用圆珠笔写了「1994.6」。那年夏天我第一次离开家，坐上绿皮火车去北方念书。',
+    body:['我这人没什么文化，修东西的。但这盘卡带我一直留着——大学时在旧书店淘的，封面被前任主人用圆珠笔写了「1994.6」。','那年夏天我第一次离开家，坐上绿皮火车去北方念书。车厢里不知谁放起了《鹿港小镇》，「台北不是我的家，我的家乡没有霓虹灯」，我靠着窗户，突然就有点想哭。','后来我修了半辈子机器，随身听、音箱、黑胶唱机。很多人拿来修的其实不是机器，是一段舍不得放手的记忆。','所以我在店里留了一面墙放唱片。这盘《之乎者也》就在中间。二十岁听不懂罗大佑，听懂的时候已经回不去了。']}
+];
+window.MW={ALBUMS:ALBUMS,STORES:STORES,STORE_ORDER:STORE_ORDER,TOPICS:TOPICS,STORIES:STORIES};
+})();
+
+</script>
+<script>
+var HOOKS = {
+  kiss:['我和你吻别 在无人的街','情网：一张挣不脱的网','一路上有你 苦一点也愿意','秋意浓 离人心上秋','你给我的爱最多','明日世界终结时 我依然等你'],
+  lera:['原谅我这一生不羁放纵爱自由','爸爸妈妈 给我一个家','长城：一声呐喊，唱尽千年','农民：把汗水唱成了诗','不可一世：少年气盛，理直气壮','遥远的 Paradise：写给远方的歌'],
+  sky:['我的天空 为何挂满湿的泪','棋子：进退都由不得自己','矜持：欲言又止的喜欢','不变：给时间一个答案','誓言：说给风听','挣脱：把夜甩在身后'],
+  fantasy:['我给你的爱写在西元前','我想就这样牵着你的手不放开','忍者：屋顶上的影子','开不了口：话到嘴边又咽下','上海一九四三：老弄堂里的旧时光','双截棍：快使用双截棍 哼哼哈兮','安静：只剩下钢琴陪我谈了一天'],
+  sweet:['甜蜜蜜 你笑得甜蜜蜜','你问我爱你有多深','何日君再来：等一个人回来','小城故事多 充满喜和乐','但愿人长久 千里共婵娟'],
+  luo:['台北不是我的家 我的家乡没有霓虹灯','恋曲1980：青春停在那一页','童年：池塘边的榕树上','之乎者也：一场关于时代的提问','流水它带走光阴的故事','亚细亚的孤儿：风中飘荡的呼喊','错误：错过也是一首诗'],
+  u87:['有人问我 我就会讲 但是无人来','夕阳无限好 只是近黄昏','葡萄成熟时：要等，也要信','阿牛：笨拙又认真','不良嗜好：爱得理直气壮','怕死：因为舍不得'],
+  foryou:['SPARKLE：夏夜霓虹的闪烁','MUSIC BOOK：翻到旧日那一页','LOVE TALKIN\'：电话那头的温柔','HEY REPORTER!：把城市唱成情书','LADY BLUE：写给蓝色的她','FOR YOU：这一首，只为你'],
+  cherish:['往事不要再提 人生已多风雨','这一生也在进取 这分钟却挂念谁','深情相拥：此刻即永远','夜半歌声：唱给夜色听','今生今世：说好的一辈子','一辈子失去了你：遗憾唱成了歌'],
+  '2000':['她们都老了吧 她们在哪里呀','白桦林：雪落无声的等待','我去2000年：新世纪在门外','别，千万别：一句认真的挽留','New Boy：新世界的孩子','妈妈，我……：说不出口的那一句'],
+  tsai:['是谁在敲打我窗','出塞曲：唱给远方的风','你的眼神：一眼就认出了你','恰似你的温柔：淡淡地来 好好地去','渡口：送别也是祝福','抉择：人生总有一次转身'],
+  yanzi:['天黑黑 欲落雨','爱情证书：写给认真的我们','超快感：心跳比风快','浓眉毛：小小的倔强','终于：等到了那一天','很好：我很好 你好吗']
+};
+</script>
+<script>
+(function(){
+'use strict';
+var MW = window.MW, ALBUMS = MW.ALBUMS, STORES = MW.STORES, STORE_ORDER = MW.STORE_ORDER, TOPICS = MW.TOPICS, STORIES = MW.STORIES, HOOKS = window.HOOKS || {};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function fmt(n){return Number(n).toLocaleString('en-US')}
+function ini(av){return {'av-azhe':'哲','av-xiaoman':'满','av-ashu':'树','av-chenbo':'伯','av-laok':'K'}[av]||'音'}
+
+var THEMES = {
+  amber:{label:'琥珀暖光',sign:'#ffb347',tint:'rgba(255,160,70,.38)'},
+  pink:{label:'霓虹玫红',sign:'#ff4fa0',tint:'rgba(255,61,129,.4)'},
+  cyan:{label:'赛博青蓝',sign:'#3ee0ff',tint:'rgba(62,224,255,.32)'},
+  violet:{label:'午夜紫电',sign:'#b18cff',tint:'rgba(123,92,255,.44)'}
+};
+var ICONS = {
+  home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/>',
+  disc:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M15 6.2a7.6 7.6 0 0 1 4.3 4.6"/>',
+  book:'<path d="M5 5.5c2.4-.8 4.8-.8 7 .6 2.2-1.4 4.6-1.4 7-.6V19c-2.4-.8-4.8-.8-7 .6-2.2-1.4-4.6-1.4-7-.6z"/><path d="M12 6.1V19.6"/>',
+  chat:'<path d="M4.5 6.5h15v10h-7l-4 3v-3h-4z"/>',
+  user:'<circle cx="12" cy="8.2" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/>'
+};
+var TABS = [{k:'home',label:'发现'},{k:'stores',label:'逛店'},{k:'stories',label:'故事'},{k:'square',label:'同好'},{k:'me',label:'我的'}];
+var ARTBOARDS = [{k:'home',label:'首页'},{k:'stores',label:'逛店'},{k:'store',label:'唱片店'},{k:'album',label:'专辑详情'},{k:'stories',label:'音乐故事'},{k:'story',label:'故事阅读'},{k:'square',label:'同好广场'},{k:'events',label:'线下活动'},{k:'me',label:'我的'},{k:'auth',label:'站长登录'},{k:'edit',label:'装修我的店'}];
+var TITLES = {
+  home:function(){return '音乐仓'}, stores:function(){return '逛店'}, store:function(){return STORES[state.store].name}, album:function(){return '专辑 · 高潮金句'},
+  stories:function(){return '音乐故事'}, story:function(){return '音乐故事'}, square:function(){return '同好广场'}, events:function(){return '线下活动'},
+  me:function(){return '我的'}, auth:function(){return '站长登录'}, edit:function(){return '装修我的店'}
+};
+var STORE_MSGS = {
+  azhe:[{who:'小满',av:'av-xiaoman',store:'小满的午夜电台',text:'路过你的店，被那张《吻别》留住了。我爸当年也有一盘，后来被我妈借给邻居，再也没还回来。',time:'2 小时前',likes:36},{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'店主的《乐与怒》卡带还在吗？我有一张《范特西》台版，想和你换着听，不买卖，纯交个朋友。',time:'昨天',likes:18},{who:'陈伯',av:'av-chenbo',store:'陈伯的留声机',text:'年轻人，店开得好。歌还是老的好，人还是旧的好。愿你店里的灯，一直亮着。',time:'3 天前',likes:92}],
+  xiaoman:[{who:'阿哲',av:'av-azhe',store:'阿哲的旧时光唱片行',text:'凌晨一点以后只放慢歌——这间店我记住了。',time:'昨天',likes:27}],
+  ashu:[{who:'老K',av:'av-laok',store:'老K的摇滚修理铺',text:'千禧年的塑封都还在，讲究。',time:'2 天前',likes:12}],
+  chenbo:[{who:'小满',av:'av-xiaoman',store:'小满的午夜电台',text:'陈伯的留声机一开，整条街都慢了半拍。',time:'3 天前',likes:41}],
+  laok:[{who:'阿树',av:'av-ashu',store:'阿树的千禧年杂货铺',text:'修好的随身听什么时候上架？想收一台。',time:'昨天',likes:9}]
+};
+var STICKERS = [
+  {e:'✦',label:'镇店之宝',n:128},{e:'🌙',label:'深夜听哭了',n:86},{e:'📼',label:'我爸也有这盘',n:64},
+  {e:'🔥',label:'爷青回',n:41},{e:'💌',label:'想把这张送给你',n:23},{e:'🪩',label:'千禧年 forever',n:12}
+];
+var FEED = [
+  {type:'store',av:'av-ashu',who:'阿树',act:'开了一家新店 <b class="grad">阿树的千禧年杂货铺</b>',time:'12 分钟前',text:'坐标广州。店里的第一面墙，留给 2001 年的那个夏天。欢迎来逛，不买东西也欢迎。',card:{go:'store',store:'ashu',album:'fantasy',title:'阿树的千禧年杂货铺',sub:'“把 2000 年的夏天，连同塑封一起留住。”'}},
+  {type:'story',av:'av-xiaoman',who:'小满',act:'写了一个新故事',time:'1 小时前',card:{go:'story',story:'s3',album:'sky',title:'失眠的第 37 个夜里，王菲替我关了灯',sub:'#深夜 · 4 分钟读完 · ♡ 1,024'}},
+  {type:'album',av:'av-chenbo',who:'陈伯',act:'把一张唱片请上了唱片墙',time:'2 小时前',text:'《甜蜜蜜》上墙了。这张黑胶陪了我三十多年，现在放在店里，谁想听，我都愿意放给他听。',card:{go:'album',album:'sweet',store:'chenbo',title:'《甜蜜蜜》· 邓丽君',sub:'陈伯的留声机 · 黑胶 · 可交流'}},
+  {type:'talk',av:'av-laok',who:'老K',act:'发了一条动态',time:'3 小时前',text:'今天修好一台 1987 年的随身听，顺便把《乐与怒》从头听到尾。A 面有点掉磁，可《海阔天空》前奏一响，还是起了一身鸡皮疙瘩。#Beyond'},
+  {type:'story',av:'av-laok',who:'老K',act:'写了一个新故事',time:'昨天',card:{go:'story',story:'s6',album:'luo',title:'罗大佑的旧卡带，和我坐过的绿皮火车',sub:'#时代 · 5 分钟读完 · ♡ 653'}},
+  {type:'store',av:'av-xiaoman',who:'小满',act:'开了一家新店 <b class="grad">小满的午夜电台</b>',time:'昨天',text:'成都的夜猫子们，凌晨一点以后来。这里只放慢歌，只聊旧唱片。',card:{go:'store',store:'xiaoman',album:'sky',title:'小满的午夜电台',sub:'“凌晨一点以后，这里只放慢歌。”'}}
+];
+var TOPIC_LIST = [['我的第一张华语专辑','1.2k'],['Beyond','856'],['王菲','734'],['我爸的磁带','612'],['千禧年','508'],['CityPop · 海外作品','321']];
+
+var state = {
+  page:'home', store:'azhe', album:'kiss', albumStore:'azhe', story:'s1', loggedIn:false, ownerName:'阿哲',
+  next:null, stack:[], gated:false, gateMsg:'', authMode:'login', city:'全部', storyTopic:'all', sq:'all',
+  joined:false, joinN:46, editTheme:'amber', editAlbums:STORES.azhe.albums.slice(), draft:{name:null, motto:null, story:null},
+  storeStickers:{}, extraMsg:{}, extraCmt:{}, liked:{}, followed:{}
+};
+STORE_ORDER.forEach(function(k){ state.storeStickers[k] = STORES[k].stickers; });
+
+/* ================= 小组件 ================= */
+function cover(id){ var a = ALBUMS[id]; return '<div class="cv ' + a.cover + '"><span class="cv-n">' + a.year + '</span><span class="cv-t">' + a.ct + '</span><span class="cv-a">' + a.artist + ' · ' + a.year + '</span></div>'; }
+function labCls(id){ var l = ALBUMS[id].lab || ''; return l === 'lab-violet' ? 'lv' : l === 'lab-cyan' ? 'lc' : l === 'lab-gold' ? 'lg' : l === 'lab-red' ? 'lr' : ''; }
+function disc(id){ var a = ALBUMS[id]; return '<div class="m-disc ' + labCls(id) + '"><div class="lab"><b>' + a.ct + '</b><small>' + a.artist + ' · ' + a.year + '</small></div></div>'; }
+function statusPill(a){ return a.status === '可交流' ? '<span class="m-pill pink">可交流</span>' : '<span class="m-pill">只陈列 · 非卖</span>'; }
+function secHead(k, title, more, goAttr){
+  return '<div class="m-sec"><h3><span class="k">' + k + '</span>' + title + '</h3>' + (more ? '<button class="m-more" ' + (goAttr || '') + '>' + more + ' ›</button>' : '') + '</div>';
+}
+function storeCardMini(sid){
+  var s = STORES[sid]; var m = s.albums.slice(0, 4).map(cover).join('');
+  return '<div class="m-store" style="--sc:' + s.sign + '" data-go="store" data-store="' + sid + '"><div class="mosaic">' + m + '</div><div class="sign">' + s.name + '</div><div class="motto">' + s.motto + '</div><div class="foot"><span class="av ' + s.av + '">' + s.initial + '</span><b>' + s.owner + '</b><span>· 在仓 ' + s.albums.length + ' 张</span></div></div>';
+}
+function leadHTML(s){
+  return '<div class="m-lead" data-go="story" data-story="' + s.id + '">' + cover(s.album) + '<div style="min-width:0"><span class="m-pill gold">' + s.topicLabel + '</span><h4>“' + s.title + '”</h4><p>' + s.excerpt + '</p><div class="m-meta"><span class="av ' + s.av + '">' + ini(s.av) + '</span><span>' + s.author + ' · ' + s.store + '</span><span style="margin-left:auto;color:var(--gold)">♡ ' + fmt(s.likes) + '</span></div></div></div>';
+}
+function storyRow(s){
+  return '<div class="m-story" data-go="story" data-story="' + s.id + '">' + cover(s.album) + '<div style="min-width:0"><span class="m-pill gold">' + s.topicLabel + '</span><h4>“' + s.title + '”</h4><p>' + s.excerpt + '</p><div class="m-meta"><span>' + s.author + ' · ' + s.store + '</span><span style="margin-left:auto;color:var(--gold)">♡ ' + fmt(s.likes) + '</span></div></div></div>';
+}
+function searchBar(){ return '<div class="m-search" data-toast="搜索：专辑、歌手、店主，或一段回忆（原型示意）"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>搜专辑、歌手，或一段回忆</div>'; }
+
+/* ================= 页面：首页 ================= */
+function pgHome(){
+  var lead = STORIES[0], rest = STORIES.slice(1, 4).map(storyRow).join('');
+  var stores = ['azhe', 'xiaoman', 'ashu', 'chenbo'].map(storeCardMini).join('');
+  return '<div class="pg">' + searchBar() + ''
+    + '<div class="m-hero"><div class="m-hero-top"><div class="m-hero-copy">'
+    + '<span class="m-hero-eyebrow"><i></i>华语经典 · 实体专辑 · 每个人的唱片店</span>'
+    + '<h1>每个人都可以拥有<br>属于自己的<em>唱片店</em></h1>'
+    + '<p>用几张舍不得扔的实体专辑，装下你的青春、深夜和某个人的名字。</p>'
+    + '<div class="m-hero-stats"><div><b>1,286</b><span>间个人唱片店</span></div><div><b>23,904</b><span>张被珍藏的专辑</span></div><div><b>8,712</b><span>个音乐故事</span></div></div>'
+    + '</div><div class="m-hero-art">' + disc('kiss') + cover('kiss') + '</div></div>'
+    + '<div class="m-hero-cta"><button class="m-btn pri" data-go="edit">✦ 开一间我的唱片店</button><button class="m-btn gho" data-tab="stores">逛逛别人的店 →</button></div>'
+    + '</div>'
+    + secHead("TODAY'S RECORD STORES", '今日唱片店', '全部', 'data-tab="stores"')
+    + '<div class="m-hscroll">' + stores + '</div>'
+    + secHead('STORIES BEHIND THE RECORDS', '正在热传的故事', '全部', 'data-tab="stories"')
+    + lead + rest
+    + secHead('BROWSE BY', '按年代 · 歌手 · 情绪逛')
+    + '<div class="m-browse"><h5><i>ERA</i>按年代</h5><div class="m-chips">'
+    + ['80s · 卡带年代', '90s · 华语黄金年代', '00s · 千禧记忆', '10s · 后来的歌'].map(function(x){ return '<button class="m-chip" data-toast="已进入「' + x + '」频道（原型示意）">' + x + '</button>'; }).join('')
+    + '</div></div>'
+    + '<div class="m-browse"><h5><i>ARTIST</i>按歌手</h5><div class="m-chips">'
+    + ['邓丽君', '张国荣', '王菲', '周杰伦', 'Beyond', '陈奕迅', '罗大佑'].map(function(x){ return '<button class="m-chip" data-toast="已进入「' + x + '」频道（原型示意）">' + x + '</button>'; }).join('')
+    + '</div></div>'
+    + '<div class="m-browse"><h5><i>MOOD</i>按情绪</h5><div class="m-chips">'
+    + ['🕰 怀旧', '🌙 深夜', '☀️ 治愈', '🔥 热血', '💌 想念'].map(function(x){ return '<button class="m-chip" data-toast="已进入「' + x + '」频道（原型示意）">' + x + '</button>'; }).join('')
+    + '</div></div>'
+    + '<div class="m-event" data-go="events"><span class="m-pill gold">线下品鉴会 · 预告</span><h3>《吻别》三十三周年 · 冬夜黑胶试听夜</h3><p>2027.01.16 · 上海 · 衡山路留声酒馆。整张黑胶从头听到尾，首期仅作预告与意向登记。</p><span class="m-btn pri sm">看看品鉴会 →</span></div>'
+    + '</div>';
+}
+
+/* ================= 页面：逛店 ================= */
+function pgStores(){
+  var cities = ['全部'];
+  STORE_ORDER.forEach(function(k){ if(cities.indexOf(STORES[k].city) < 0) cities.push(STORES[k].city); });
+  var list = STORE_ORDER.filter(function(k){ return state.city === '全部' || STORES[k].city === state.city; });
+  var rows = list.map(function(k){
+    var s = STORES[k]; var bg = s.albums.slice(0, 3).map(function(id){ return cover(id); }).join('');
+    return '<div class="m-storerow" style="--sc:' + s.sign + '" data-go="store" data-store="' + k + '">'
+      + '<div class="banner"><div class="bgcovers">' + bg + '</div><div class="neon">' + s.name + '</div><div class="est">EST. ' + s.est + ' · ' + s.city + ' · 门牌 ' + s.code + '</div></div>'
+      + '<div class="body"><p class="motto">' + s.motto + '</p><div class="row"><span class="av ' + s.av + '">' + s.initial + '</span><b>' + s.owner + '</b><span>· ' + s.age + ' · 在仓 ' + s.albums.length + ' 张</span><span class="go">进去逛逛 →</span></div></div></div>';
+  }).join('');
+  return '<div class="pg">' + searchBar()
+    + '<div class="m-sec" style="margin-top:4px"><h3><span class="k">RECORD STORES</span>唱片店 · ' + STORE_ORDER.length + ' 家同好的小店</h3></div>'
+    + '<div class="m-chips" style="margin-bottom:12px">' + cities.map(function(c){ return '<button class="m-chip' + (c === state.city ? ' on' : '') + '" data-city="' + c + '">' + c + '</button>'; }).join('') + '</div>'
+    + rows + '<div class="m-note" style="text-align:center;border:0">每一家店都有自己的招牌颜色和故事 · 点进去看看</div></div>';
+}
+
+/* ================= 页面：唱片店 ================= */
+function pgStore(){
+  var sid = state.store, s = STORES[sid];
+  var bg = s.albums.slice(0, 2).map(function(id, i){ return '<div class="bgc ' + (i === 0 ? 'a' : 'b') + '">' + cover(id) + '</div>'; }).join('');
+  var wall = s.albums.map(function(id){
+    var a = ALBUMS[id];
+    return '<div class="m-rec" data-go="album" data-album="' + id + '" data-store="' + sid + '"><div class="art">' + disc(id) + cover(id) + '</div><b>《' + a.title + '》</b><small>' + a.artist + ' · ' + a.year + ' · ' + a.label + '</small><div class="tags"><span class="m-pill">' + a.media + '</span>' + statusPill(a) + (a.region === '海外' ? '<span class="m-pill cyan">海外</span>' : '') + '</div></div>';
+  }).join('');
+  var msgs = (state.extraMsg[sid] || []).concat(STORE_MSGS[sid] || []);
+  var msgsHtml = msgs.map(function(m, i){
+    return '<div class="m-msg"><div class="av ' + m.av + '">' + ini(m.av) + '</div><div style="min-width:0;flex:1"><div><b>' + m.who + '</b> <small>' + (m.store ? '· ' + m.store + ' ' : '') + '· ' + m.time + '</small></div><p style="margin-left:0">' + m.text + '</p></div></div>';
+  }).join('');
+  var stks = STICKERS.map(function(st, i){
+    var n = Math.round(st.n * (s.stickers / 342)) + (state.liked['stk:' + sid + ':' + i] ? 1 : 0);
+    return '<button class="m-stk" data-sticker="' + i + '" data-sid="' + sid + '">' + st.e + ' ' + st.label + ' <b>' + n + '</b></button>';
+  }).join('');
+  var sw = STORE_ORDER.map(function(k){ return '<button class="m-chip' + (k === sid ? ' on' : '') + '" data-go="store" data-store="' + k + '">' + STORES[k].owner + '的店</button>'; }).join('');
+  var followed = !!state.followed[sid];
+  var storyP = s.storyP.map(function(p){ return '<p>' + p + '</p>'; }).join('');
+  return '<div class="pg" style="--sign:' + s.sign + ';--tint:' + s.tint + '">'
+    + '<div class="m-storehero">' + bg + '<div class="neon">' + s.name + '</div><div class="est">EST. ' + s.est + ' · ' + s.city + ' · 门牌 ' + s.code + '</div></div>'
+    + '<div class="m-shead"><span class="av ' + s.av + '">' + s.initial + '</span><div style="min-width:0"><h2>' + s.name + '</h2><p>' + s.motto + '</p></div></div>'
+    + '<div class="m-smeta"><span>店主 ' + s.owner + ' · ' + s.age + '</span><span>·</span><span>' + s.city + ' · ' + s.since + '</span><span>·</span><span>在仓 <b>' + s.albums.length + '</b> 张</span></div>'
+    + '<div class="m-sacts"><button class="m-btn pri sm" data-sticker="all" data-sid="' + sid + '">✦ 送店主一张贴纸 <b>' + state.storeStickers[sid] + '</b></button><button class="m-btn gho sm' + (followed ? ' on' : '') + '" data-follow="' + sid + '">' + (followed ? '✓ 已关注' : '＋ 关注这家店') + '</button><button class="m-btn gho sm" data-toast="已复制店铺链接，去分享给同好吧 ✦">↗ 分享</button></div>'
+    + '<div class="m-chips" style="margin:8px 0 2px"><span style="font-size:10.5px;color:var(--dim);align-self:center;margin-right:2px">换一家</span>' + sw + '</div>'
+    + secHead('THE RECORD WALL', '唱片墙')
+    + '<div class="m-wall">' + wall + '</div>'
+    + '<div class="m-panel m-storytext"><div class="m-label">店主的故事 · 这家店为什么开</div><h3>' + s.storyQ + '</h3>' + storyP + '<div class="sign">' + s.storySign + '</div></div>'
+    + '<div class="m-panel"><div class="m-label">贴纸墙 · 访客留下的</div><div class="m-stickers">' + stks + '</div></div>'
+    + secHead('MESSAGES', '留言板')
+    + '<div class="m-note" style="margin:0 0 8px;border:0;padding:0">和店主聊聊这张唱片。想交流唱片请线下自行联系，平台不参与交易。</div>'
+    + '<div class="m-msgform"><input id="msgInput" type="text" placeholder="说点什么…（游客可留言 · 原型示意）"><button class="m-btn pri sm" data-msg-send="' + sid + '">留言</button></div>'
+    + '<div>' + msgsHtml + '</div>'
+    + '</div>';
+}
+
+/* ================= 页面：专辑详情 ================= */
+function pgAlbum(){
+  var id = state.album, a = ALBUMS[id], hooks = HOOKS[id] || [];
+  var sk = state.albumStore && STORES[state.albumStore] && STORES[state.albumStore].albums.indexOf(id) >= 0 ? state.albumStore : a.store;
+  var s = STORES[sk];
+  var likeKey = 'album:' + id, on = !!state.liked[likeKey];
+  var tags = (a.status === '可交流' ? '<span class="m-pill pink">✦ 店主可交流</span>' : '<span class="m-pill gold">✦ 只陈列 · 非卖</span>') + '<span class="m-pill' + (a.region === '海外' ? ' cyan' : '') + '">' + a.region + '</span>' + a.tags.map(function(t){ return '<span class="m-pill">#' + t + '</span>'; }).join('');
+  var hooksHtml = a.tracks.map(function(t, i){
+    var hk = hooks[i] || '这一句，留给听过的人';
+    return '<div class="m-hook"><div class="hd"><b>' + t + '</b><small>' + a.artist + '</small><span class="m-pill gold">✦ 高潮一句</span></div><div class="q">' + hk + '</div><div class="pf"><span class="go">去听整首</span>'
+      + '<button class="m-pf qq" data-pf="QQ 音乐" data-song="' + t + '" data-artist="' + a.artist + '"><i></i>QQ 音乐</button>'
+      + '<button class="m-pf netease" data-pf="网易云音乐" data-song="' + t + '" data-artist="' + a.artist + '"><i></i>网易云音乐</button>'
+      + '<button class="m-pf apple" data-pf="Apple Music" data-song="' + t + '" data-artist="' + a.artist + '"><i></i>Apple Music</button></div></div>';
+  }).join('');
+  var comments = (state.extraCmt[id] || []).concat(a.comments || []);
+  var cmtsHtml = comments.map(function(c, i){
+    var hOn = !!state.liked['cmt:' + id + ':' + i];
+    return '<div class="m-cmt"><div class="top"><span class="av ' + c.av + '">' + ini(c.av) + '</span><b>' + c.who + '</b><span>来自「' + c.store + '」</span><span>· ' + c.time + '</span><button class="hf' + (hOn ? ' on' : '') + '" data-hf="' + id + ':' + i + '">♡ ' + fmt(c.likes + (hOn ? 1 : 0)) + '</button></div><p>' + c.text + '</p></div>';
+  }).join('');
+  var others = STORE_ORDER.filter(function(k){ return k !== sk && STORES[k].albums.indexOf(id) >= 0; });
+  var othersHtml = others.length ? others.map(function(k){
+    var o = STORES[k];
+    return '<button class="m-related" data-go="store" data-store="' + k + '">' + cover(id) + '<span style="min-width:0"><b>《' + a.title + '》在「' + o.name + '」</b><small>店主 ' + o.owner + ' · ' + o.city + ' · ' + o.motto + '</small></span><span class="go">去店里 →</span></button>';
+  }).join('') : '<div class="m-empty">暂时只有这一家店藏着这张唱片</div>';
+  var storyP = a.story.map(function(p){ return '<p>' + p + '</p>'; }).join('');
+  return '<div class="pg m-album">'
+    + '<div class="m-albumstage">' + disc(id) + '<div class="bigcv">' + cover(id) + '</div></div>'
+    + '<div class="m-atags">' + tags + '</div>'
+    + '<h1>' + a.title + '</h1><div class="artist">' + a.artist + ' <span>· ' + a.year + ' · ' + a.label + ' · ' + a.media + '</span></div>'
+    + '<div class="m-aacts"><button class="m-btn pri sm' + (on ? ' on' : '') + '" data-like-album="' + id + '">♡ 共鸣 <b>' + fmt(a.likes + (on ? 1 : 0)) + '</b></button><button class="m-btn gho sm" data-toast="贴纸已贴上 —— 这是最轻的共鸣 ✦">✦ 贴纸</button><button class="m-btn gho sm" data-toast="已复制分享卡片，去发给同好吧 ✦">↗ 分享</button></div>'
+    + '<div class="m-avib"><i></i><i></i><i></i></div>'
+    + '<div class="m-panel"><div class="m-label">专辑背后的故事 · 店主手记</div><div class="m-quote">“' + a.quote + '”</div><div class="m-bodytext">' + storyP + '</div></div>'
+    + '<div class="m-panel"><div class="m-label">这张唱片在 · ' + s.name + '</div><div style="display:flex;align-items:center;gap:9px"><span class="av ' + s.av + '" style="width:34px;height:34px;font-size:14px">' + s.initial + '</span><div style="flex:1;min-width:0;font-size:12px;color:var(--muted);line-height:1.6">店主 ' + s.owner + ' · ' + s.city + '<br>' + (a.status === '可交流' ? '可交流 · 想聊这张唱片请线下自行联系' : '只陈列 · 非卖，只供欣赏') + '</div><button class="m-btn gho sm" data-go="store" data-store="' + sk + '">去店里 →</button></div></div>'
+    + '<div class="m-panel"><div class="m-label">曲目 · 高潮金句 <span style="font:400 10px var(--sans);letter-spacing:0;color:var(--dim)">不放整首，只记住最心动的那一句</span></div><div class="m-hooks">' + hooksHtml + '</div>'
+    + '<div class="m-note">✦ 站内不存放、不播放任何音频，只保留歌名、歌手与金句文字。点平台按钮会复制「歌名 歌手」，去对应音乐 App 搜索整首（微信小程序不能直接打开外部 App）。金句为原型示意，正式上线替换为已授权内容或店主原创短评。</div></div>'
+    + secHead('ECHOES', '同好回声 <span style="font:400 11px var(--sans);color:var(--dim);letter-spacing:0">共 ' + comments.length + ' 条</span>')
+    + '<div>' + cmtsHtml + '</div>'
+    + '<div class="m-msgform"><input id="cmtInput" type="text" placeholder="说说这张唱片和你的故事…"><button class="m-btn pri sm" data-cmt-send="' + id + '">留言</button></div>'
+    + secHead('SAME ALBUM, OTHER STORES', '同一张专辑，在别的店里')
+    + othersHtml
+    + '</div>';
+}
+
+/* ================= 页面：音乐故事 ================= */
+function pgStories(){
+  var chips = TOPICS.map(function(t){ return '<button class="m-chip' + (t.k === state.storyTopic ? ' on' : '') + '" data-topic="' + t.k + '">' + t.label + '</button>'; }).join('');
+  var list = state.storyTopic === 'all' ? STORIES : STORIES.filter(function(s){ return s.topic === state.storyTopic; });
+  var lead = list[0] ? leadHTML(list[0]) : '';
+  var rest = list.slice(1).map(storyRow).join('') || (list.length === 1 ? '<div class="m-empty">这个话题下只有这一篇故事，下拉看看其他话题吧。</div>' : '');
+  return '<div class="pg"><div class="m-mast"><div class="k">STORIES · 音乐故事</div><h2>每张唱片背后，<br>都住着一段人生</h2><p>读别人的故事，也写下你的那一段。</p><div class="m-chips">' + chips + '</div></div><div style="height:12px"></div>' + lead + rest + '</div>';
+}
+function pgStory(){
+  var s = STORIES.filter(function(x){ return x.id === state.story; })[0] || STORIES[0];
+  var a = ALBUMS[s.album];
+  var on = !!state.liked['story:' + s.id];
+  var body = s.body.map(function(p){ return '<p>' + p + '</p>'; }).join('');
+  return '<div class="pg m-article">'
+    + '<div class="k" style="font:700 9.5px var(--mono);letter-spacing:.16em;color:var(--gold);margin:4px 0 8px">' + s.topicLabel + ' · ' + s.date + ' · ' + s.mins + ' 分钟读完</div>'
+    + '<div class="hero">' + cover(s.album) + '<h1>' + s.title + '</h1></div>'
+    + '<div class="m-author"><span class="av ' + s.av + '">' + ini(s.av) + '</span><span><b>' + s.author + '</b><br>店主 · ' + s.store + '</span><button class="go" data-go="store" data-store="' + s.storeId + '">去 TA 的店逛逛 →</button></div>'
+    + '<div class="m-bodytext">' + body + '</div>'
+    + '<button class="m-song" data-go="album" data-album="' + s.album + '" data-store="' + a.store + '">' + cover(s.album) + '<span style="min-width:0"><b>《' + a.title + '》· ' + a.artist + '</b><small>故事里的这张唱片 · ' + a.year + ' · ' + a.media + ' · 点进去看它的故事</small></span><span class="go">去看看 →</span></button>'
+    + '<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="m-btn pri sm' + (on ? ' on' : '') + '" data-like-story="' + s.id + '">♡ 共鸣 <b>' + fmt(s.likes + (on ? 1 : 0)) + '</b></button><button class="m-btn gho sm" data-toast="留言已展开（原型示意）">✎ 留言 ' + s.cmts + '</button><button class="m-btn gho sm" data-toast="已收藏这篇故事 ☆">☆ 收藏</button></div>'
+    + '<div style="height:8px"></div></div>';
+}
+
+/* ================= 页面：同好广场 ================= */
+function pgSquare(){
+  var tabs = [['all', '全部'], ['store', '新开的店'], ['story', '新故事'], ['album', '新专辑上墙'], ['talk', '同好闲聊']];
+  var list = FEED.filter(function(f){ return state.sq === 'all' || f.type === state.sq; });
+  var feeds = list.map(function(f, idx){
+    var card = '';
+    if(f.card){
+      var c = f.card;
+      var attr = c.go === 'store' ? 'data-go="store" data-store="' + c.store + '"' : c.go === 'story' ? 'data-go="story" data-story="' + c.story + '"' : 'data-go="album" data-album="' + c.album + '" data-store="' + (c.store || ALBUMS[c.album].store) + '"';
+      card = '<button class="card" ' + attr + '>' + cover(c.album) + '<span style="min-width:0"><b>' + c.title + '</b><small>' + c.sub + '</small></span></button>';
+    }
+    var recIdx = FEED.indexOf(f);
+    return '<div class="m-feed"><div class="hd"><span class="av ' + f.av + '">' + ini(f.av) + '</span><span><b>' + f.who + '</b> ' + f.act + '</span><span class="t">' + f.time + '</span></div><div class="bd">' + (f.text ? '<p>' + f.text + '</p>' : '') + card + '</div>'
+      + '<div class="acts"><button data-like-feed="' + recIdx + '">' + (f.type === 'store' || f.type === 'album' ? '✦ 贴贴纸' : '♡ 共鸣') + ' 26</button><button data-toast="评论已展开（原型示意）">💬 留言 8</button><button data-toast="已转给同好 ✦">↗ 分享</button></div></div>';
+  }).join('');
+  var topics = TOPIC_LIST.map(function(t){ return '<button class="m-topic" data-toast="进入话题 #' + t[0] + '（原型示意）"><span><em>#</em>' + t[0] + '</span><b>' + t[1] + '</b></button>'; }).join('');
+  return '<div class="pg">'
+    + '<div class="m-mast" style="padding-top:6px"><div class="k">COMMUNITY SQUARE</div><h2>同好广场 · 这里正在发生</h2><p>新开的店、新写的故事、刚被贴上墙的唱片——都在这儿。</p></div>'
+    + '<div class="m-composer"><span class="av ' + (state.loggedIn ? 'av-azhe' : 'av-azhe') + '">' + (state.loggedIn ? '哲' : '游') + '</span><div class="fake" data-toast="' + (state.loggedIn ? '写故事 / 晒唱片（原型示意）' : '写故事 / 发动态仅站长登录后可用') + '">' + (state.loggedIn ? '今天，你的唱片在听什么？' : '游客路过 · 站长登录后可发布') + '</div>' + (state.loggedIn ? '<button class="m-pill gold" data-toast="已打开「写故事」（原型示意）">✎ 写故事</button>' : '<button class="m-pill gold" data-go="edit">✎ 站长发布</button>') + '</div>'
+    + '<div class="m-chips" style="margin-bottom:10px">' + tabs.map(function(t){ return '<button class="m-chip' + (state.sq === t[0] ? ' on' : '') + '" data-sq="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'
+    + feeds
+    + '<div class="m-panel"><div class="m-label">话题广场</div><div class="m-topics">' + topics + '</div></div>'
+    + '<div class="m-event" data-go="events" style="margin-top:12px"><span class="m-pill gold">活动预告</span><h3>《吻别》三十三周年 · 冬夜黑胶试听夜</h3><p>2027.01.16 · 上海 · 限量 60 席</p><span class="m-btn gho sm">查看详情 →</span></div>'
+    + '</div>';
+}
+
+/* ================= 页面：线下活动 ================= */
+function pgEvents(){
+  var joined = state.joined, n = state.joinN + (joined ? 1 : 0);
+  var flow = [['19:00', '<b>入场</b> · 签到，唱片墙自由参观'], ['19:30', '<b>整张试听</b> · 《吻别》黑胶 A / B 面完整播放'], ['20:15', '<b>店主分享</b> · 阿哲：我爸的唱片与 90 年代'], ['20:45', '<b>自由交流</b> · 带上你的第一张实体专辑'], ['21:30', '<b>散场</b> · 想多坐一会儿的，可以留到打烊']];
+  var flowHtml = flow.map(function(f){ return '<li><time>' + f[0] + '</time><span>' + f[1] + '</span></li>'; }).join('');
+  var evs = [
+    {d:'2027.01.23 · 周六 19:30', t:'粤语黄金年代 · 卡带之夜', p:'整晚只放卡带。从 Beyond 到张国荣，把随身听和复读机都带来。', av:'av-ashu', who:'阿树的千禧年杂货铺', city:'广州 · 越秀', ec:'#3ee0ff', pill:'预告'},
+    {d:'2027.02.06 · 周六 17:00', t:'City Pop 日落派对', p:'天台、落日、山下达郎。欢迎带来你从海外淘回的那张唱片。', av:'av-xiaoman', who:'小满的午夜电台', city:'成都 · 天台', ec:'#b18cff', pill:'预告 · 海外作品'},
+    {d:'2027.02.20 · 周六 14:00', t:'民谣与诗 · 冬末朗读会', p:'读一首诗，放一首歌。带上《之乎者也》或任何一张让你想起远方的唱片。', av:'av-laok', who:'老K的摇滚修理铺', city:'北京 · 东城', ec:'#ff5f6d', pill:'预告'}
+  ];
+  var evHtml = evs.map(function(e){ return '<div class="m-evcard" style="--ec:' + e.ec + '"><div class="d">' + e.d + '</div><h4>' + e.t + '</h4><p>' + e.p + '</p><div class="f"><span class="av ' + e.av + '">' + ini(e.av) + '</span>' + e.who + ' · ' + e.city + ' <span class="m-pill">' + e.pill + '</span></div></div>'; }).join('');
+  return '<div class="pg">'
+    + '<div class="m-mast" style="padding-top:4px"><div class="k">OFFLINE LISTENING PARTY</div><h2>唱片之外，现场相见</h2><p>带上你的第一张实体专辑，来听一整张唱片从头转到尾。首期仅收集报名意向，不收费、不售票。</p></div>'
+    + '<div class="m-evposter">' + disc('kiss') + '<div><span class="m-pill pink">本周主推 · 限量 60 席</span><h3>《吻别》三十三周年<br>冬夜黑胶试听夜</h3></div><div class="when"><div class="date">2027.01.16</div><div class="sub">周六 19:00 – 21:30 · 上海 · 衡山路 留声酒馆<br>发起人：阿哲的旧时光唱片行</div></div></div>'
+    + '<div class="m-panel"><div class="m-label">那一晚，我们这样度过</div><ul class="m-flow">' + flowHtml + '</ul></div>'
+    + '<div class="m-panel"><button class="m-btn pri sm' + (joined ? ' on' : '') + '" data-join="1" style="width:100%">' + (joined ? '✓ 已登记意向 · 你是第 ' + n + ' 位' : '✦ 我想参加 · 登记意向') + '</button><div class="m-note">已有 <b style="color:var(--gold)">' + n + '</b> 位同好登记意向。首期仅收集意向，不收取任何费用。</div></div>'
+    + secHead('MORE', '更多同城品鉴会')
+    + evHtml
+    + secHead('BEYOND THE RECORDS', '唱片之外，更多可能')
+    + '<div class="m-future"><b><i>◈</i>小型漫展合作</b><p>和本地漫展、复古市集联合出摊，把唱片墙搬到现场。</p></div>'
+    + '<div class="m-future"><b><i>◈</i>唱片店联名</b><p>同城唱片店与个人店铺联名企划，一起办试听会。</p></div>'
+    + '<div class="m-future"><b><i>◈</i>网站广告位</b><p>面向唱片、音响、演出等调性相符的品牌开放，探索中。</p></div>'
+    + '</div>';
+}
+
+/* ================= 页面：我的 ================= */
+function pgMe(){
+  if(!state.loggedIn){
+    return '<div class="pg">'
+      + '<div class="m-mehead"><span class="av av-azhe" style="filter:grayscale(.6);opacity:.7">游</span><div><h2>游客</h2><p>无需注册，直接逛 · 只有站长本人可以登录</p></div></div>'
+      + '<div class="m-guest"><span class="tag">✦ 仅站长本人可登录 / 注册</span><h3>这是你的唱片店吗？</h3><p>本站是个人作品站：游客可以逛店、读故事、送贴纸、留言、登记活动意向；「装修我的店」「我的空间」仅站长登录后可用。</p><button class="m-btn pri" data-owner-login="me">站长登录 / 注册 →</button></div>'
+      + '<div class="m-list"><button class="m-li" data-tab="stores"><span class="ic">♫</span><span><b>逛逛 5 家唱片店</b><small>每家店都有自己的招牌色和故事</small></span><span class="arr">›</span></button>'
+      + '<button class="m-li" data-tab="stories"><span class="ic">✎</span><span><b>读音乐故事</b><small>6 篇 · 每张唱片背后都住着一段人生</small></span><span class="arr">›</span></button>'
+      + '<button class="m-li" data-tab="square"><span class="ic">◎</span><span><b>去同好广场</b><small>评论 + 贴纸，不做私信和群组</small></span><span class="arr">›</span></button>'
+      + '<button class="m-li" data-go="events"><span class="ic">◈</span><span><b>线下品鉴会</b><small>只看预告 · 登记意向，不收费不售票</small></span><span class="arr">›</span></button></div>'
+      + '<div class="m-panel"><div class="m-label">数据模式</div><div style="font-size:11.5px;color:var(--muted);line-height:1.8"><b style="color:var(--text)">展示模式</b>（体验版默认）：种子数据打包在小程序里，无需后端，扫码即可看全部公开页面。<br><b style="color:var(--text)">完整模式</b>：站长本机同 Wi-Fi 演示时连 FastAPI 后端，可登录、装修、留言落库。</div></div>'
+      + '</div>';
+  }
+  var nm = state.ownerName || '阿哲';
+  var s = STORES.azhe;
+  return '<div class="pg">'
+    + '<div class="m-mehead"><span class="av av-azhe">' + nm.slice(0, 1) + '</span><div><h2>' + nm + ' <span class="m-pill gold">站长</span></h2><p>店主，也是个爱听歌的人 · 已登录</p></div></div>'
+    + '<div class="m-panel" style="margin-top:0"><div class="m-label">我的唱片店</div><div style="font-family:var(--serif);font-weight:900;font-size:17px;color:#ffb347;text-shadow:0 0 12px rgba(255,179,71,.7)">' + s.name + '</div><div style="font-size:11.5px;color:var(--muted);margin:5px 0 10px;line-height:1.6">' + s.motto + ' · 在仓 ' + s.albums.length + ' 张</div><div style="display:flex;gap:7px"><button class="m-btn gho sm" data-go="store" data-store="azhe">进店看看</button><button class="m-btn pri sm" data-go="edit">✦ 装修我的店</button></div></div>'
+    + '<div class="m-list"><button class="m-li" data-go="edit"><span class="ic">✦</span><span><b>装修我的店</b><small>店名、签名、主题色、唱片墙、店主故事</small></span><span class="arr">›</span></button>'
+    + '<button class="m-li" data-go="store" data-store="azhe"><span class="ic">♫</span><span><b>我的唱片墙</b><small>' + s.albums.length + ' 张在仓 · 点击进店查看</small></span><span class="arr">›</span></button>'
+    + '<button class="m-li" data-toast="我的收藏（原型示意）"><span class="ic">♡</span><span><b>我的收藏</b><small>12 张收藏的唱片 · 3 家关注的店</small></span><span class="arr">›</span></button>'
+    + '<button class="m-li" data-tab="stories"><span class="ic">✎</span><span><b>我的故事</b><small>2 篇已发布</small></span><span class="arr">›</span></button>'
+    + '<button class="m-li" data-toast="贴纸与关注记录（原型示意）"><span class="ic">◎</span><span><b>贴纸与关注</b><small>收到 342 张贴纸</small></span><span class="arr">›</span></button></div>'
+    + '<button class="m-btn gho" data-logout="1" style="width:100%;margin-top:12px">退出站长登录</button>'
+    + '<div class="m-panel"><div class="m-label">数据模式</div><div style="font-size:11.5px;color:var(--muted);line-height:1.8"><b style="color:var(--text)">完整模式</b>：站长本机同 Wi-Fi 演示时连 FastAPI 后端（当前原型为本地演示，未连后端）。<br><b style="color:var(--text)">展示模式</b>：体验版给别人扫码看时的默认模式，只读、无需后端。</div></div>'
+    + '</div>';
+}
+
+/* ================= 页面：站长登录 / 注册 ================= */
+function pgAuth(){
+  var reg = state.authMode === 'reg';
+  return '<div class="pg"><div class="m-auth' + (reg ? ' reg' : '') + (state.gated ? ' gated' : '') + '" id="mAuth">'
+    + '<div class="logo-line"><i></i><b>音乐<em>仓</em></b></div>'
+    + '<h2>' + (reg ? '站长注册' : '站长登录') + '</h2>'
+    + '<p class="sub">' + (reg ? '仅站长本人可注册：需要后台配置的一次性邀请码，不开放公众注册。' : '本站是个人作品站：仅站长本人可注册与登录，其他访客以游客身份浏览。') + '</p>'
+    + '<div class="m-gatetip">' + (state.gateMsg || '') + '</div>'
+    + '<div class="m-tabs"><button class="' + (reg ? '' : 'on') + '" data-auth-tab="login">登录</button><button class="' + (reg ? 'on' : '') + '" data-auth-tab="reg">注册</button></div>'
+    + (reg ? '<div class="m-field m-regonly"><label>站长昵称</label><input id="mAuthNick" type="text" value="阿哲" maxlength="12" placeholder="站长怎么称呼"></div>' : '')
+    + '<div class="m-field"><label>邮箱</label><input id="mAuthEmail" type="email" placeholder="shadowinday@163.com" maxlength="60"></div>'
+    + '<div class="m-field"><label>密码</label><input id="mAuthPwd" type="password" placeholder="登录密码（至少 8 位）" maxlength="64"></div>'
+    + (reg ? '<div class="m-field m-regonly"><label>站长邀请码</label><input id="mAuthInvite" type="text" placeholder="后台 .env 的 ADMIN_INVITE_CODE" maxlength="40"><div class="hint">后端只接受「站长账号不存在 + 邀请码正确 + 邮箱 = OWNER_EMAIL」的注册；成功后注册入口自动关闭。</div></div>' : '')
+    + '<button class="m-btn pri" data-auth-submit="1" style="width:100%;margin-top:4px">' + (reg ? '完成注册并登录 →' : '登录站长后台 →') + '</button>'
+    + (reg ? '<div class="m-notice">⚠ 不开放公众注册：除站长本人外的访客无需也无法注册。游客可以直接逛店、读故事、送贴纸、留言。</div>' : '')
+    + '<div class="agree"><input type="checkbox" id="mAgree" checked><label for="mAgree">我是站长本人，已阅读并同意《用户协议》与《隐私政策》。</label></div>'
+    + '<div style="display:flex;gap:7px;flex-wrap:wrap"><button class="m-btn gho sm" data-demo-login="1" style="flex:1">⚡ 一键站长登录（原型演示）</button><button class="m-btn gho sm" data-tab="home" style="flex:1">先以游客身份逛逛 →</button></div>'
+    + '<div class="m-note">原型备注：正式版小程序复用网站同一套 Python 3.9 + FastAPI + SQLite 后端（/api/auth/login、/api/auth/register、/api/auth/logout、/api/auth/me）。仅站长一个账号：邮箱 shadowinday@163.com（OWNER_EMAIL）+ 邀请码 ADMIN_INVITE_CODE，首次注册成功后关闭注册。展示模式下点登录会提示「展示模式：完整功能请在本机启动后端演示」，不伪造成功。</div>'
+    + '</div></div>';
+}
+
+/* ================= 页面：装修我的店 ================= */
+function pgEdit(){
+  var theme = state.editTheme, t = THEMES[theme];
+  var s = STORES.azhe;
+  var dName = state.draft.name != null ? state.draft.name : s.name;
+  var dMotto = state.draft.motto != null ? state.draft.motto : s.motto.replace(/^“|”$/g, '');
+  var dStory = state.draft.story != null ? state.draft.story : s.storyP.join('');
+  var rows = state.editAlbums.map(function(id, i){
+    var a = ALBUMS[id];
+    return '<div class="m-edrow">' + cover(id) + '<div class="nm">《' + a.title + '》<small>' + a.artist + ' · ' + a.media + '</small></div><button data-ed-mv="up" data-i="' + i + '">↑</button><button data-ed-mv="down" data-i="' + i + '">↓</button><button data-ed-mv="del" data-i="' + i + '">✕</button></div>';
+  }).join('') || '<div class="m-empty">墙上还空着，从下面曲库挑几张吧。</div>';
+  var tray = Object.keys(ALBUMS).map(function(id){ return '<button class="t' + (state.editAlbums.indexOf(id) >= 0 ? ' picked' : '') + '" data-ed-tray="' + id + '">' + cover(id) + '</button>'; }).join('');
+  var themes = Object.keys(THEMES).map(function(k){ var th = THEMES[k]; return '<button class="m-theme' + (k === theme ? ' on' : '') + '" style="--th:' + th.sign + '" data-theme="' + k + '"><i></i><b>' + th.label + '</b></button>'; }).join('');
+  return '<div class="pg m-ed">'
+    + (state.loggedIn ? '<span class="m-pill gold">编辑中 · 实时预览</span>' : '<span class="m-pill pink">原型预览 · 正式版仅站长登录后可见</span>')
+    + '<h2 style="margin-top:8px">装修我的唱片店</h2><p class="sub">改一改，右侧（下方）预览立即变化；点发布写回店铺页。</p>'
+    + '<div class="m-preview" id="mPreview" style="--sign:' + t.sign + ';--tint:' + t.tint + '"><div class="pvban"><div class="neon" id="pvName">' + dName + '</div><div class="est">EST. 2026 · 上海 · NO.0117</div></div><div class="pvbody"><p class="pvmotto" id="pvMotto">' + (dMotto ? '“' + dMotto + '”' : '还没有签名，写一句吧…') + '</p><div class="pvwall" id="pvWall">' + state.editAlbums.map(cover).join('') + '</div><div class="pvfoot"><span>在仓 <b id="pvCount">' + state.editAlbums.length + '</b> 张</span><span>主题 · <b id="pvTheme">' + t.label + '</b></span></div></div></div>'
+    + '<div class="m-edsec"><div class="m-label">01 · 店名与签名</div><label style="display:block;font-size:10.5px;color:var(--dim);margin-bottom:4px">店名</label><input type="text" id="edName" maxlength="14" value="' + dName.replace(/"/g, '&quot;') + '"><div style="height:7px"></div><label style="display:block;font-size:10.5px;color:var(--dim);margin-bottom:4px">一句话签名</label><input type="text" id="edMotto" maxlength="34" value="' + dMotto.replace(/"/g, '&quot;') + '"></div>'
+    + '<div class="m-edsec"><div class="m-label">02 · 招牌主题</div><div class="m-themes">' + themes + '</div></div>'
+    + '<div class="m-edsec"><div class="m-label">03 · 唱片墙（最多 12 张）</div><div>' + rows + '</div><div style="font-size:10.5px;color:var(--dim);margin:7px 0 2px">曲库：点一下上墙，再点一下取下</div><div class="m-edtray">' + tray + '</div></div>'
+    + '<div class="m-edsec"><div class="m-label">04 · 店主的故事</div><textarea id="edStory" maxlength="220">' + dStory + '</textarea></div>'
+    + '<div class="m-editbar"><button class="m-btn gho" data-toast="草稿已保存 ✦">保存草稿</button><button class="m-btn pri" data-ed-publish="1">保存并看看我的店 →</button></div>'
+    + '<div class="m-note">移动端装修保持 4 件事：店名与签名、招牌主题、唱片墙、店主故事。发布走 PUT /api/owner/store（仅站长；展示模式下提示不伪造成功）。</div>'
+    + '</div>';
+}
+
+var PAGES = {home:pgHome, stores:pgStores, store:pgStore, album:pgAlbum, stories:pgStories, story:pgStory, square:pgSquare, events:pgEvents, me:pgMe, auth:pgAuth, edit:pgEdit};
+function isTab(p){ return p === 'home' || p === 'stores' || p === 'stories' || p === 'square' || p === 'me'; }
+
+/* ================= 渲染与导航 ================= */
+var toastTimer = null;
+function mtoast(msg, warn){
+  var el = $('#mpToast'); if(!el) return; el.textContent = msg; el.classList.toggle('warn', !!warn); el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+}
+function render(){
+  var p = state.page;
+  $('#mp').classList.toggle('no-tab', !isTab(p));
+  $('#mpTitle').textContent = TITLES[p] ? TITLES[p]() : '音乐仓';
+  $('#mpBack').classList.toggle('hidden', isTab(p));
+  $$('.mp-tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === p); });
+  $$('.sb-tab').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-ab') === p); });
+  var body = $('#mpBody'); body.innerHTML = PAGES[p](); body.scrollTop = 0;
+}
+function go(page, opts){
+  opts = opts || {};
+  if(!PAGES[page]) return;
+  if(page === 'store' && opts.store && STORES[opts.store]) state.store = opts.store;
+  if(page === 'album'){ if(opts.album && ALBUMS[opts.album]) state.album = opts.album; state.albumStore = (opts.store && STORES[opts.store] && STORES[opts.store].albums.indexOf(state.album) >= 0) ? opts.store : ALBUMS[state.album].store; }
+  if(page === 'story' && opts.story) state.story = opts.story;
+  if(page === 'auth'){ if(opts.mode) state.authMode = opts.mode; if(!opts.keepGate){ state.gated = !!opts.gated; state.gateMsg = opts.gateMsg || ''; } if(!opts.gated) state.gated = false; }
+  else { state.gated = false; }
+  if(isTab(page)){ state.stack = []; }
+  else if(!opts.noPush && state.page !== page && PAGES[state.page]){ state.stack.push(state.page); if(state.stack.length > 12) state.stack.shift(); }
+  if(opts.fromArtboard){ state.stack = []; }
+  state.page = page;
+  render();
+}
+function back(){
+  if(state.stack.length){ var prev = state.stack.pop(); go(prev, {noPush: true, keepGate: false}); }
+  else { go(isTab(state.page) ? 'home' : (state.page === 'store' ? 'stores' : state.page === 'story' ? 'stories' : state.page === 'album' ? 'stores' : state.page === 'events' ? 'home' : state.page === 'auth' ? 'home' : 'me'), {noPush: true}); }
+}
+function openAuth(next, gateMsg){
+  state.next = next || null; state.stack = [];
+  go('auth', {mode: 'login', gated: !!gateMsg, gateMsg: gateMsg || ''});
+}
+function finishLogin(target, msg){
+  state.loggedIn = true; renderAuthIfNeeded(); state.next = null;
+  var tgt = target || 'edit';
+  state.stack = []; go(tgt, {noPush: true}); mtoast(msg);
+}
+function renderAuthIfNeeded(){}
+
+/* ================= 交互 ================= */
+function bind(){
+  var mp = $('#mp');
+  mp.addEventListener('click', function(e){
+    var t = e.target; if(!t || !t.closest) return;
+    var el, id;
+    if((el = t.closest('[data-tab]'))){ go(el.getAttribute('data-tab')); return; }
+    if((el = t.closest('[data-pf]'))){ mtoast('已复制「' + el.getAttribute('data-song') + ' ' + el.getAttribute('data-artist') + '」→ 打开 ' + el.getAttribute('data-pf') + ' 搜索整首（原型示意）'); return; }
+    if((el = t.closest('[data-go]'))){
+      var pg = el.getAttribute('data-go');
+      if(pg === 'edit' && !state.loggedIn){ openAuth('edit', '「装修我的店」仅站长本人可用：请先登录站长账号，或先以游客身份逛逛。'); mtoast('「装修我的店」仅站长本人可用，请先登录', true); return; }
+      go(pg, {store: el.getAttribute('data-store'), album: el.getAttribute('data-album'), story: el.getAttribute('data-story')}); return;
+    }
+    if((el = t.closest('[data-owner-login]'))){ openAuth(el.getAttribute('data-owner-login'), ''); return; }
+    if((el = t.closest('[data-auth-tab]'))){ state.authMode = el.getAttribute('data-auth-tab'); render(); return; }
+    if((el = t.closest('[data-auth-submit]'))){
+      var reg = state.authMode === 'reg';
+      var email = ($('#mAuthEmail') || {}).value ? $('#mAuthEmail').value.trim() : '';
+      var pwd = ($('#mAuthPwd') || {}).value || '';
+      if(!email){ mtoast('请填写站长邮箱', true); return; }
+      if(pwd.length < 4){ mtoast('请输入密码（正式版至少 8 位）', true); return; }
+      if(reg && !($('#mAuthInvite') || {}).value){ mtoast('站长邀请码不正确：只有站长本人可以注册', true); return; }
+      if(reg && email !== 'shadowinday@163.com'){ mtoast('该邮箱不是站长邮箱：仅 shadowinday@163.com 可注册', true); return; }
+      if($('#mAgree') && !$('#mAgree').checked){ mtoast('请先勾选确认「我是站长本人」', true); return; }
+      if(reg){ var nick = ($('#mAuthNick') || {}).value || ''; if(nick.trim()) state.ownerName = nick.trim(); }
+      mtoast(reg ? '邀请码校验通过，站长账号已创建 ✦' : '已以站长身份登录，欢迎回来 ✦');
+      finishLogin(state.next || (reg ? 'edit' : 'me'), reg ? '注册成功，欢迎你，' + state.ownerName + '（站长）✦' : '已以站长身份登录，欢迎回来，' + state.ownerName + ' ✦'); return;
+    }
+    if((el = t.closest('[data-demo-login]'))){ state.ownerName = '阿哲'; finishLogin(state.next || 'edit', '已以站长身份登录（原型演示）✦'); return; }
+    if((el = t.closest('[data-logout]'))){ state.loggedIn = false; state.next = null; state.stack = []; go('home', {noPush: true}); mtoast('已退出站长登录，恢复游客身份'); return; }
+    if((el = t.closest('[data-sticker]'))){
+      var sid = el.getAttribute('data-sid'), k = el.getAttribute('data-sticker');
+      state.storeStickers[sid] = (state.storeStickers[sid] || 0) + 1;
+      if(k !== 'all'){ var key = 'stk:' + sid + ':' + k; state.liked[key] = !state.liked[key]; }
+      render(); mtoast('贴纸已贴上 —— 这是最轻的共鸣 ✦'); return;
+    }
+    if((el = t.closest('[data-follow]'))){ var fk = el.getAttribute('data-follow'); state.followed[fk] = !state.followed[fk]; render(); mtoast(state.followed[fk] ? '已关注这家店 ✦' : '已取消关注'); return; }
+    if((el = t.closest('[data-msg-send]'))){
+      var inp = $('#msgInput'); var v = inp ? inp.value.trim() : ''; if(!v){ mtoast('先写点什么吧', true); return; }
+      var ms = state.extraMsg[el.getAttribute('data-msg-send')] || (state.extraMsg[el.getAttribute('data-msg-send')] = []);
+      ms.unshift({who: state.loggedIn ? state.ownerName : '游客', av: 'av-azhe', store: '', text: v, time: '刚刚', likes: 0});
+      render(); mtoast('留言已送到留言板 ✦'); return;
+    }
+    if((el = t.closest('[data-cmt-send]'))){
+      var cinp = $('#cmtInput'); var cv = cinp ? cinp.value.trim() : ''; if(!cv){ mtoast('先写点什么吧', true); return; }
+      var aid = el.getAttribute('data-cmt-send'); var cs = state.extraCmt[aid] || (state.extraCmt[aid] = []);
+      cs.unshift({who: state.loggedIn ? state.ownerName : '游客', av: 'av-azhe', store: state.loggedIn ? '站长' : '游客', text: cv, time: '刚刚', likes: 0});
+      render(); mtoast('留言已出现在最前面 ✦'); return;
+    }
+    if((el = t.closest('[data-like-album]'))){ var lk = 'album:' + el.getAttribute('data-like-album'); state.liked[lk] = !state.liked[lk]; render(); return; }
+    if((el = t.closest('[data-hf]'))){ var hk = el.getAttribute('data-hf'); state.liked['cmt:' + hk] = !state.liked['cmt:' + hk]; render(); return; }
+    if((el = t.closest('[data-like-story]'))){ var sk2 = 'story:' + el.getAttribute('data-like-story'); state.liked[sk2] = !state.liked[sk2]; render(); return; }
+    if((el = t.closest('[data-like-feed]'))){ el.classList.toggle('on'); return; }
+    if((el = t.closest('[data-join]'))){ if(state.joined){ mtoast('你已登记过意向啦，到时见 ✦'); return; } state.joined = true; render(); mtoast('意向登记成功，开票前会第一时间通知你 ✦'); return; }
+    if((el = t.closest('[data-topic]'))){ state.storyTopic = el.getAttribute('data-topic'); render(); return; }
+    if((el = t.closest('[data-sq]'))){ state.sq = el.getAttribute('data-sq'); render(); return; }
+    if((el = t.closest('[data-city]'))){ state.city = el.getAttribute('data-city'); render(); return; }
+    if((el = t.closest('[data-theme]'))){ state.editTheme = el.getAttribute('data-theme'); render(); return; }
+    if((el = t.closest('[data-ed-tray]'))){
+      var tid = el.getAttribute('data-ed-tray'); var idx = state.editAlbums.indexOf(tid);
+      if(idx >= 0) state.editAlbums.splice(idx, 1); else { if(state.editAlbums.length >= 12){ mtoast('唱片墙最多放 12 张，先取下一张吧', true); return; } state.editAlbums.push(tid); }
+      render(); return;
+    }
+    if((el = t.closest('[data-ed-mv]'))){
+      var mv = el.getAttribute('data-ed-mv'), i = +el.getAttribute('data-i'), arr = state.editAlbums;
+      if(mv === 'up' && i > 0){ var a1 = arr.splice(i, 1)[0]; arr.splice(i - 1, 0, a1); }
+      else if(mv === 'down' && i < arr.length - 1){ var a2 = arr.splice(i, 1)[0]; arr.splice(i + 1, 0, a2); }
+      else if(mv === 'del'){ arr.splice(i, 1); }
+      render(); return;
+    }
+    if((el = t.closest('[data-ed-publish]'))){
+      var s = STORES.azhe, t2 = THEMES[state.editTheme];
+      if(state.draft.name && state.draft.name.trim()) s.name = state.draft.name.trim();
+      if(state.draft.motto && state.draft.motto.trim()) s.motto = '“' + state.draft.motto.trim() + '”';
+      if(state.draft.story && state.draft.story.trim()){ s.storyP = [state.draft.story.trim()]; s.storySign = '—— ' + state.ownerName + '，刚刚更新'; }
+      s.albums = state.editAlbums.slice(); s.sign = t2.sign; s.tint = t2.tint;
+      state.draft = {name:null, motto:null, story:null};
+      state.store = 'azhe'; state.stack = []; go('store', {store: 'azhe', noPush: true}); mtoast('已发布，欢迎光临你的唱片店 ✦'); return;
+    }
+    if((el = t.closest('[data-toast]'))){ mtoast(el.getAttribute('data-toast')); return; }
+  });
+  mp.addEventListener('input', function(e){
+    if(state.page !== 'edit') return;
+    var t = e.target; if(!t || !t.id) return;
+    var tObj = THEMES[state.editTheme];
+    if(t.id === 'edName'){ state.draft.name = t.value; var pn = $('#pvName'); if(pn) pn.textContent = t.value.trim() || '我的唱片店'; }
+    if(t.id === 'edMotto'){ state.draft.motto = t.value; var pm = $('#pvMotto'); if(pm) pm.textContent = t.value.trim() ? '“' + t.value.trim() + '”' : '还没有签名，写一句吧…'; }
+    if(t.id === 'edStory'){ state.draft.story = t.value; }
+  });
+  $('#mpBack').addEventListener('click', back);
+  $('#mpCapsuleClose').addEventListener('click', function(){ mtoast('微信小程序胶囊：··· 转发给朋友 · ◎ 关闭（原型示意）'); });
+}
+
+/* ================= 启动 ================= */
+function boot(){
+  var tabsHtml = TABS.map(function(t){ return '<button class="mp-tab" data-tab="' + t.k + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[t.k === 'home' ? 'home' : t.k === 'stores' ? 'disc' : t.k === 'stories' ? 'book' : t.k === 'square' ? 'chat' : 'user'] + '</svg><span>' + t.label + '</span></button>'; }).join('');
+  $('#mpTabbar').innerHTML = tabsHtml;
+  var sb = ARTBOARDS.map(function(a, i){ return '<button class="sb-tab" data-ab="' + a.k + '"><b>' + ('0' + (i + 1)).slice(-2) + '</b>' + a.label + '</button>'; }).join('');
+  $('#sbTabs').innerHTML = sb;
+  $('#sbTabs').addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('[data-ab]'); if(!el) return;
+    var k = el.getAttribute('data-ab');
+    if(k === 'store') state.store = 'azhe';
+    if(k === 'album'){ state.album = 'kiss'; state.albumStore = 'azhe'; }
+    if(k === 'story') state.story = 's1';
+    state.stack = []; go(k, {noPush: true, fromArtboard: true, keepGate: k === 'auth'});
+  });
+  var qr = $('#qr'); if(qr){ var pat = [1,1,1,0,1,0,1, 1,0,1,1,0,1,1, 1,1,1,0,1,0,1, 0,1,0,1,1,1,0, 1,0,1,1,0,1,1, 1,0,1,1,1,0,0, 1,1,0,1,0,1,1]; qr.innerHTML = pat.map(function(v){ return '<i class="' + (v ? '' : 'o') + '"></i>'; }).join(''); }
+  bind();
+  render();
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>
