@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>专辑详情 · 音乐仓</title>
+  <meta name="description" content="专辑背后的店主手记与曲目高潮金句卡片：不放音频，只留文字与 CSS 波形，想听整首可新窗口跳转 QQ 音乐 / 网易云音乐 / Apple Music 搜索。">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="专辑详情 · 音乐仓">
+  <meta property="og:description" content="专辑背后的店主手记与曲目高潮金句卡片：不放音频，只留文字与 CSS 波形，想听整首可新窗口跳转 QQ 音乐 / 网易云音乐 / Apple Music 搜索。">
+  <meta property="og:image" content="assets/img/og-cover.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="album">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+      <nav class="nav-links" aria-label="主导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store" class="on" aria-current="page">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me">我的空间</a></nav>
+      <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+      <span class="nav-guest" title="前期不做登录注册，游客直接访问">游客逛店中</span>
+      <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav class="mobile-nav-links" aria-label="移动导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store" class="on" aria-current="page">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me">我的空间</a></nav>
+      <div class="mobile-nav-actions">
+        <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+        <span class="nav-guest">游客逛店中</span>
+        <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+<div class="wrap" id="albumMain">
+      <div class="crumb">
+        <a href="index.html">首页</a><span>/</span>
+        <a href="store.html?store=azhe" id="dtCrumbStore">阿哲的旧时光唱片行</a><span>/</span>
+        <span id="dtCrumb">《吻别》</span>
+      </div>
+      <div class="detail-grid">
+        <div class="detail-left">
+          <div class="detail-stage">
+            <div class="disc " id="dtDisc"><div class="lab"><b id="dtDiscT">吻别</b><small id="dtDiscA">张学友 · 1993</small><small>SIDE A · 33⅓ RPM</small></div></div>
+            <div class="sleeve" id="dtCover"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div></div>
+          </div>
+          <div class="panel spec" id="dtSpec">
+            <div class="spec-row"><span>介质</span><b>黑胶</b></div><div class="spec-row"><span>版本</span><b>港版首版 · 黑胶 LP</b></div><div class="spec-row"><span>品相</span><b>封套 85 新 · 唱片 92 新</b></div><div class="spec-row"><span>厂牌</span><b>宝丽金</b></div><div class="spec-row"><span>发行年份</span><b>1993</b></div><div class="spec-row"><span>交流状态</span><b>只陈列 · 非卖品</b></div>
+          </div>
+          <div class="panel in-store">
+            <div class="avatar av-azhe" id="dtOwnerAv">哲</div>
+            <div><small>这张唱片在</small><b id="dtOwnerStore">阿哲的旧时光唱片行</b></div>
+            <a class="btn btn-ghost btn-sm" id="dtGoStore" href="store.html?store=azhe">去店里看看 →</a>
+          </div>
+        </div>
+        <div class="detail-main">
+          <div class="chips" id="dtTags"><span class="pill gold">✦ 只陈列 · 非卖</span><span class="pill">华语</span><span class="pill">#华语经典</span><span class="pill">#90s</span><span class="pill">#镇店之宝</span></div>
+          <h1 id="dtTitle">吻别</h1>
+          <div class="dt-artist" id="dtArtist">张学友 <span>· 1993 · 宝丽金</span></div>
+          <div class="dt-actions">
+            <button class="btn btn-primary btn-sm" id="dtLike" type="button">♡ 共鸣 <b id="dtLikeN">2,481</b></button>
+            <button class="btn btn-ghost btn-sm" id="dtStickerBtn" type="button">✦ 贴贴纸 <b id="dtStickerN">1,206</b></button>
+            <button class="btn btn-ghost btn-sm" type="button" data-scroll="dtEcho">✎ 留言</button>
+            <button class="btn btn-ghost btn-sm" id="dtFav" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+          <div class="story-body">
+            <div class="panel-label">专辑背后的故事 · 店主手记</div>
+            <blockquote id="dtQuote">“他把歌留在了音响里，我把这张碟留在了店里。”</blockquote>
+            <div id="dtStory"><p>这是我爸留下的唯一一张他自己买的专辑。1993 年它刚出的时候，他咬着牙花掉小半个月工资，把它从音像店带回了家。后来每个星期天早上，我家那台老音响都会准时响起《吻别》，然后我妈在厨房里喊：小一点声。</p><p>2019 年他走了。这张碟的盒脊有点裂，歌词本被他翻得起了毛边。我没舍得卖，把它摆在店里最显眼的地方——不卖，只想让路过的人知道，有个人曾经这样认真地爱过一首歌。如果你也听过，就在留言板跟我说说你爸的歌吧。</p></div>
+          </div>
+          <section class="panel tracks" aria-label="曲目与高潮金句">
+            <div class="panel-label">曲目 · 高潮金句 <small>不放整首，只记住最心动的那一句；想听整首，去音乐平台</small></div>
+            <ol id="dtTracks"><li class="tcard"><span class="tno">01</span><span class="tmain"><span class="thead"><b>吻别</b><small>张学友</small><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill gold">✦ 高潮一句</span></span><span class="hook">我和你吻别 在无人的街</span><span class="tfoot"><span class="go-listen">去听整首</span><a class="pf qq" href="https://y.qq.com/n/ryqq/search?w=%E5%90%BB%E5%88%AB%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="QQ 音乐" data-song="吻别" data-artist="张学友" title="在新窗口打开 QQ 音乐 搜索《吻别》— 张学友"><i></i>QQ 音乐</a><a class="pf netease" href="https://music.163.com/#/search/m/?s=%E5%90%BB%E5%88%AB%20%E5%BC%A0%E5%AD%A6%E5%8F%8B&amp;type=1" target="_blank" rel="noopener noreferrer" data-listen="网易云音乐" data-song="吻别" data-artist="张学友" title="在新窗口打开 网易云音乐 搜索《吻别》— 张学友"><i></i>网易云音乐</a><a class="pf apple" href="https://music.apple.com/cn/search?term=%E5%90%BB%E5%88%AB%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="Apple Music" data-song="吻别" data-artist="张学友" title="在新窗口打开 Apple Music 搜索《吻别》— 张学友"><i></i>Apple Music</a></span></span></li><li class="tcard"><span class="tno">02</span><span class="tmain"><span class="thead"><b>情网</b><small>张学友</small><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill gold">✦ 高潮一句</span></span><span class="hook">情网：一张挣不脱的网</span><span class="tfoot"><span class="go-listen">去听整首</span><a class="pf qq" href="https://y.qq.com/n/ryqq/search?w=%E6%83%85%E7%BD%91%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="QQ 音乐" data-song="情网" data-artist="张学友" title="在新窗口打开 QQ 音乐 搜索《情网》— 张学友"><i></i>QQ 音乐</a><a class="pf netease" href="https://music.163.com/#/search/m/?s=%E6%83%85%E7%BD%91%20%E5%BC%A0%E5%AD%A6%E5%8F%8B&amp;type=1" target="_blank" rel="noopener noreferrer" data-listen="网易云音乐" data-song="情网" data-artist="张学友" title="在新窗口打开 网易云音乐 搜索《情网》— 张学友"><i></i>网易云音乐</a><a class="pf apple" href="https://music.apple.com/cn/search?term=%E6%83%85%E7%BD%91%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="Apple Music" data-song="情网" data-artist="张学友" title="在新窗口打开 Apple Music 搜索《情网》— 张学友"><i></i>Apple Music</a></span></span></li><li class="tcard"><span class="tno">03</span><span class="tmain"><span class="thead"><b>一路上有你</b><small>张学友</small><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill gold">✦ 高潮一句</span></span><span class="hook">一路上有你 苦一点也愿意</span><span class="tfoot"><span class="go-listen">去听整首</span><a class="pf qq" href="https://y.qq.com/n/ryqq/search?w=%E4%B8%80%E8%B7%AF%E4%B8%8A%E6%9C%89%E4%BD%A0%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="QQ 音乐" data-song="一路上有你" data-artist="张学友" title="在新窗口打开 QQ 音乐 搜索《一路上有你》— 张学友"><i></i>QQ 音乐</a><a class="pf netease" href="https://music.163.com/#/search/m/?s=%E4%B8%80%E8%B7%AF%E4%B8%8A%E6%9C%89%E4%BD%A0%20%E5%BC%A0%E5%AD%A6%E5%8F%8B&amp;type=1" target="_blank" rel="noopener noreferrer" data-listen="网易云音乐" data-song="一路上有你" data-artist="张学友" title="在新窗口打开 网易云音乐 搜索《一路上有你》— 张学友"><i></i>网易云音乐</a><a class="pf apple" href="https://music.apple.com/cn/search?term=%E4%B8%80%E8%B7%AF%E4%B8%8A%E6%9C%89%E4%BD%A0%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="Apple Music" data-song="一路上有你" data-artist="张学友" title="在新窗口打开 Apple Music 搜索《一路上有你》— 张学友"><i></i>Apple Music</a></span></span></li><li class="tcard"><span class="tno">04</span><span class="tmain"><span class="thead"><b>秋意浓</b><small>张学友</small><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill gold">✦ 高潮一句</span></span><span class="hook">秋意浓 离人心上秋</span><span class="tfoot"><span class="go-listen">去听整首</span><a class="pf qq" href="https://y.qq.com/n/ryqq/search?w=%E7%A7%8B%E6%84%8F%E6%B5%93%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="QQ 音乐" data-song="秋意浓" data-artist="张学友" title="在新窗口打开 QQ 音乐 搜索《秋意浓》— 张学友"><i></i>QQ 音乐</a><a class="pf netease" href="https://music.163.com/#/search/m/?s=%E7%A7%8B%E6%84%8F%E6%B5%93%20%E5%BC%A0%E5%AD%A6%E5%8F%8B&amp;type=1" target="_blank" rel="noopener noreferrer" data-listen="网易云音乐" data-song="秋意浓" data-artist="张学友" title="在新窗口打开 网易云音乐 搜索《秋意浓》— 张学友"><i></i>网易云音乐</a><a class="pf apple" href="https://music.apple.com/cn/search?term=%E7%A7%8B%E6%84%8F%E6%B5%93%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="Apple Music" data-song="秋意浓" data-artist="张学友" title="在新窗口打开 Apple Music 搜索《秋意浓》— 张学友"><i></i>Apple Music</a></span></span></li><li class="tcard"><span class="tno">05</span><span class="tmain"><span class="thead"><b>你给我的爱最多</b><small>张学友</small><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill gold">✦ 高潮一句</span></span><span class="hook">你给我的爱最多</span><span class="tfoot"><span class="go-listen">去听整首</span><a class="pf qq" href="https://y.qq.com/n/ryqq/search?w=%E4%BD%A0%E7%BB%99%E6%88%91%E7%9A%84%E7%88%B1%E6%9C%80%E5%A4%9A%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="QQ 音乐" data-song="你给我的爱最多" data-artist="张学友" title="在新窗口打开 QQ 音乐 搜索《你给我的爱最多》— 张学友"><i></i>QQ 音乐</a><a class="pf netease" href="https://music.163.com/#/search/m/?s=%E4%BD%A0%E7%BB%99%E6%88%91%E7%9A%84%E7%88%B1%E6%9C%80%E5%A4%9A%20%E5%BC%A0%E5%AD%A6%E5%8F%8B&amp;type=1" target="_blank" rel="noopener noreferrer" data-listen="网易云音乐" data-song="你给我的爱最多" data-artist="张学友" title="在新窗口打开 网易云音乐 搜索《你给我的爱最多》— 张学友"><i></i>网易云音乐</a><a class="pf apple" href="https://music.apple.com/cn/search?term=%E4%BD%A0%E7%BB%99%E6%88%91%E7%9A%84%E7%88%B1%E6%9C%80%E5%A4%9A%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="Apple Music" data-song="你给我的爱最多" data-artist="张学友" title="在新窗口打开 Apple Music 搜索《你给我的爱最多》— 张学友"><i></i>Apple Music</a></span></span></li><li class="tcard"><span class="tno">06</span><span class="tmain"><span class="thead"><b>明日世界终结时</b><small>张学友</small><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill gold">✦ 高潮一句</span></span><span class="hook">明日世界终结时 我依然等你</span><span class="tfoot"><span class="go-listen">去听整首</span><a class="pf qq" href="https://y.qq.com/n/ryqq/search?w=%E6%98%8E%E6%97%A5%E4%B8%96%E7%95%8C%E7%BB%88%E7%BB%93%E6%97%B6%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="QQ 音乐" data-song="明日世界终结时" data-artist="张学友" title="在新窗口打开 QQ 音乐 搜索《明日世界终结时》— 张学友"><i></i>QQ 音乐</a><a class="pf netease" href="https://music.163.com/#/search/m/?s=%E6%98%8E%E6%97%A5%E4%B8%96%E7%95%8C%E7%BB%88%E7%BB%93%E6%97%B6%20%E5%BC%A0%E5%AD%A6%E5%8F%8B&amp;type=1" target="_blank" rel="noopener noreferrer" data-listen="网易云音乐" data-song="明日世界终结时" data-artist="张学友" title="在新窗口打开 网易云音乐 搜索《明日世界终结时》— 张学友"><i></i>网易云音乐</a><a class="pf apple" href="https://music.apple.com/cn/search?term=%E6%98%8E%E6%97%A5%E4%B8%96%E7%95%8C%E7%BB%88%E7%BB%93%E6%97%B6%20%E5%BC%A0%E5%AD%A6%E5%8F%8B" target="_blank" rel="noopener noreferrer" data-listen="Apple Music" data-song="明日世界终结时" data-artist="张学友" title="在新窗口打开 Apple Music 搜索《明日世界终结时》— 张学友"><i></i>Apple Music</a></span></span></li></ol>
+            <div class="tracks-note">✦ 站内不存放、不播放任何音频，只保留歌名、歌手与金句文字。金句为店主手记或短引用，版权归原权利人所有；想听整首，点上方平台按钮前往 QQ 音乐 / 网易云音乐 / Apple Music（新窗口打开）。</div>
+          </section>
+          <section class="echo" id="dtEcho" aria-label="同好回声">
+            <div class="sec-head"><h3>同好回声</h3><span class="hint" id="dtEchoN">共 2 条回声，来自同样听过这张唱片的人</span></div>
+            <div id="dtComments"><div class="cmt" data-comment-id="kiss-c1"><div class="cmt-top"><span class="avatar av-xiaoman">满</span><b>小满</b><span>来自「小满的午夜电台」</span><span>· 2 小时前</span><button type="button" class="heart" data-like-album-comment="kiss-c1">♡ 36</button></div><p>路过你的店，被这张《吻别》留住了。我爸当年也有一盘，后来被我妈借给邻居，再也没还回来。</p></div><div class="cmt" data-comment-id="kiss-c2"><div class="cmt-top"><span class="avatar av-ashu">树</span><b>阿树</b><span>来自「阿树的千禧年杂货铺」</span><span>· 昨天</span><button type="button" class="heart" data-like-album-comment="kiss-c2">♡ 21</button></div><p>听到第一句就想起我爸的车载音响。那时候不懂歌词，只记得他跟着哼的样子。</p></div></div>
+            <div class="msg-form" style="margin-top:12px"><input id="dtCmtInput" type="text" maxlength="200" placeholder="说说这张唱片和你的故事…" aria-label="专辑留言"><button class="btn btn-primary btn-sm" id="dtCmtSend" type="button">留言</button></div>
+          </section>
+          <section class="same-album" style="padding:30px 0 4px" aria-label="同一张专辑在别的店">
+            <div class="sec-head"><h3>同一张专辑，在别的店里</h3><span class="hint">同一张唱片，不同的人，不同的故事</span></div>
+            <div class="other-stories" id="dtOthers"><a class="other-item" href="store.html?store=xiaoman"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div><span class="oi"><b>《吻别》在「小满的午夜电台」</b><small>店主 小满 · 成都 · 2026 年 4 月开店</small><p>“凌晨一点以后，这里只放慢歌。”</p></span><span class="arr">去店里看看 →</span></a><a class="other-item" href="store.html?store=chenbo"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div><span class="oi"><b>《吻别》在「陈伯的留声机」</b><small>店主 陈伯 · 泉州 · 2026 年 2 月开店</small><p>“歌还是老的好，人还是旧的好。”</p></span><span class="arr">去店里看看 →</span></a></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+        <p>一个以个人唱片店、音乐故事和同好交流为核心的音乐社区。<br>情绪价值优先——音乐背后的故事，才最动人。</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5>逛逛</h5><a href="store.html">唱片店</a><a href="stories.html">音乐故事</a><a href="square.html">同好广场</a><a href="events.html">线下品鉴会</a></div>
+        <div><h5>开一间店</h5><a href="edit.html">装修我的唱片店</a><a href="me.html">我的空间</a><span class="foot-note">前期不做登录注册，游客直接访问</span></div>
+        <div><h5>关于</h5><button type="button" data-info="about">关于我们</button><button type="button" data-info="rules">社区公约</button><button type="button" data-info="feedback">意见反馈</button></div>
+      </div>
+    </div>
+    <div class="wrap foot-bot">
+      <span>© 2026 音乐仓 Music Warehouse · 首期网站</span>
+      <span>平台不参与用户自发线下交易：无支付、无订单、无担保、无物流</span>
+      <span>华语经典切入 · 允许自由展示海外作品 · 首期仅网站 · 无需登录注册</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/album.js"></script>
+</body>
+</html>

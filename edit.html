@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>装修我的唱片店 · 音乐仓</title>
+  <meta name="description" content="装修属于你的个人唱片店：店名、签名、4 套霓虹主题、最多 12 张唱片墙、店主故事与实时预览，发布后回写店铺页并保存在本机。">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="装修我的唱片店 · 音乐仓">
+  <meta property="og:description" content="装修属于你的个人唱片店：店名、签名、4 套霓虹主题、最多 12 张唱片墙、店主故事与实时预览，发布后回写店铺页并保存在本机。">
+  <meta property="og:image" content="assets/img/og-cover.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="edit">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+      <nav class="nav-links" aria-label="主导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me" class="on" aria-current="page">我的空间</a></nav>
+      <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+      <span class="nav-guest" title="前期不做登录注册，游客直接访问">游客逛店中</span>
+      <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav class="mobile-nav-links" aria-label="移动导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me" class="on" aria-current="page">我的空间</a></nav>
+      <div class="mobile-nav-actions">
+        <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+        <span class="nav-guest">游客逛店中</span>
+        <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+      <div class="edit-head">
+        <div>
+          <div class="kicker">MY RECORD STORE · EDIT MODE</div>
+          <h2>装修我的唱片店</h2>
+        </div>
+        <span class="pill gold" id="editStatus">编辑中 · 实时预览</span>
+        <div class="sp">
+          <button class="btn btn-ghost btn-sm" id="edDraft" type="button">保存草稿</button>
+          <button class="btn btn-primary btn-sm" id="edPublish" type="button">保存并看看我的店 →</button>
+        </div>
+      </div>
+      <div class="edit-grid">
+        <div class="ed-left">
+          <div class="ed-sec">
+            <div class="panel-label">01 · 店名与招牌</div>
+            <label for="edName">店名（≤ 14 字）</label>
+            <input type="text" id="edName" maxlength="14" value="阿哲的旧时光唱片行" placeholder="给你的店起个名字">
+            <div style="height:10px"></div>
+            <label for="edMotto">一句话签名（≤ 34 字）</label>
+            <input type="text" id="edMotto" maxlength="34" value="把 90 年代的声音，留给还愿意按下播放键的人。" placeholder="用一句话说出你的店">
+          </div>
+          <div class="ed-sec">
+            <div class="panel-label">02 · 招牌主题 <small>· 每家店都可以有自己的颜色</small></div>
+            <div class="themes" id="edThemes"><button type="button" class="theme on" style="--th:#ffb347" data-theme="amber" aria-pressed="true"><i></i><b>琥珀暖光</b><small>旧时光 · 复古</small></button><button type="button" class="theme" style="--th:#ff4fa0" data-theme="pink" aria-pressed="false"><i></i><b>霓虹玫红</b><small>千禧街头 · 热烈</small></button><button type="button" class="theme" style="--th:#3ee0ff" data-theme="cyan" aria-pressed="false"><i></i><b>赛博青蓝</b><small>午夜电台 · 清冷</small></button><button type="button" class="theme" style="--th:#b18cff" data-theme="violet" aria-pressed="false"><i></i><b>午夜紫电</b><small>City Pop · 梦幻</small></button></div>
+          </div>
+          <div class="ed-sec">
+            <div class="panel-label">03 · 布置唱片墙 <small>· 拖拽排序，墙上最多 12 张</small></div>
+            <div class="sort-list" id="edList"><div class="sort-row" draggable="true" data-row="kiss"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div><div class="nm">《吻别》<small>张学友 · 1993 · 黑胶</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《吻别》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《吻别》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《吻别》">✕</button></div></div><div class="sort-row" draggable="true" data-row="lera"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-lera" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">乐与怒</span><span class="cv-a">Beyond · 1993</span></div><div class="nm">《乐与怒》<small>Beyond · 1993 · 卡带</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《乐与怒》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《乐与怒》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《乐与怒》">✕</button></div></div><div class="sort-row" draggable="true" data-row="sky"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div><div class="nm">《天空》<small>王菲 · 1994 · 黑胶</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《天空》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《天空》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《天空》">✕</button></div></div><div class="sort-row" draggable="true" data-row="fantasy"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div><div class="nm">《范特西》<small>周杰伦 · 2001 · CD</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《范特西》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《范特西》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《范特西》">✕</button></div></div><div class="sort-row" draggable="true" data-row="u87"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-u87" aria-hidden="true"><span class="cv-n">2005</span><span class="cv-t">U87</span><span class="cv-a">陈奕迅 · 2005</span></div><div class="nm">《U87》<small>陈奕迅 · 2005 · CD</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《U87》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《U87》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《U87》">✕</button></div></div><div class="sort-row" draggable="true" data-row="luo"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-luo" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">之乎者也</span><span class="cv-a">罗大佑 · 1982</span></div><div class="nm">《之乎者也》<small>罗大佑 · 1982 · 卡带</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《之乎者也》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《之乎者也》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《之乎者也》">✕</button></div></div><div class="sort-row" draggable="true" data-row="sweet"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-sweet" aria-hidden="true"><span class="cv-n">1979</span><span class="cv-t">甜蜜蜜</span><span class="cv-a">邓丽君 · 1979</span></div><div class="nm">《甜蜜蜜》<small>邓丽君 · 1979 · 黑胶</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《甜蜜蜜》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《甜蜜蜜》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《甜蜜蜜》">✕</button></div></div><div class="sort-row" draggable="true" data-row="cherish"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-cherish" aria-hidden="true"><span class="cv-n">1995</span><span class="cv-t">宠爱</span><span class="cv-a">张国荣 · 1995</span></div><div class="nm">《宠爱》<small>张国荣 · 1995 · CD</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《宠爱》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《宠爱》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《宠爱》">✕</button></div></div><div class="sort-row" draggable="true" data-row="2000"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-2000" aria-hidden="true"><span class="cv-n">1999</span><span class="cv-t">2000</span><span class="cv-a">朴树 · 1999</span></div><div class="nm">《我去2000年》<small>朴树 · 1999 · 卡带</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《我去2000年》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《我去2000年》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《我去2000年》">✕</button></div></div><div class="sort-row" draggable="true" data-row="tsai"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-tsai" aria-hidden="true"><span class="cv-n">1996</span><span class="cv-t">民歌蔡琴</span><span class="cv-a">蔡琴 · 1996</span></div><div class="nm">《民歌蔡琴》<small>蔡琴 · 1996 · 黑胶</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《民歌蔡琴》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《民歌蔡琴》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《民歌蔡琴》">✕</button></div></div><div class="sort-row" draggable="true" data-row="yanzi"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-yanzi" aria-hidden="true"><span class="cv-n">2000</span><span class="cv-t">天黑黑</span><span class="cv-a">孙燕姿 · 2000</span></div><div class="nm">《天黑黑》<small>孙燕姿 · 2000 · CD</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《天黑黑》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《天黑黑》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《天黑黑》">✕</button></div></div><div class="sort-row" draggable="true" data-row="foryou"><span class="grip" aria-hidden="true">⋮⋮</span><div class="cv cv-foryou" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">FOR YOU</span><span class="cv-a">山下达郎 · 1982</span></div><div class="nm">《FOR YOU》<small>山下达郎 · 1982 · 黑胶</small></div><div class="mv"><button type="button" data-mv="up" title="上移" aria-label="上移《FOR YOU》">↑</button><button type="button" data-mv="down" title="下移" aria-label="下移《FOR YOU》">↓</button><button type="button" class="del" data-mv="del" title="取下" aria-label="取下《FOR YOU》">✕</button></div></div></div>
+            <div class="ed-hint">从曲库添加镇店唱片（点一下上墙，再点一下取下）</div>
+            <div class="tray" id="edTray"><button type="button" class="t picked" data-tray="2000" title="点击取下《我去2000年》" aria-pressed="true"><div class="cv cv-2000" aria-hidden="true"><span class="cv-n">1999</span><span class="cv-t">2000</span><span class="cv-a">朴树 · 1999</span></div></button><button type="button" class="t picked" data-tray="kiss" title="点击取下《吻别》" aria-pressed="true"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div></button><button type="button" class="t picked" data-tray="lera" title="点击取下《乐与怒》" aria-pressed="true"><div class="cv cv-lera" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">乐与怒</span><span class="cv-a">Beyond · 1993</span></div></button><button type="button" class="t picked" data-tray="sky" title="点击取下《天空》" aria-pressed="true"><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div></button><button type="button" class="t picked" data-tray="fantasy" title="点击取下《范特西》" aria-pressed="true"><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div></button><button type="button" class="t picked" data-tray="sweet" title="点击取下《甜蜜蜜》" aria-pressed="true"><div class="cv cv-sweet" aria-hidden="true"><span class="cv-n">1979</span><span class="cv-t">甜蜜蜜</span><span class="cv-a">邓丽君 · 1979</span></div></button><button type="button" class="t picked" data-tray="luo" title="点击取下《之乎者也》" aria-pressed="true"><div class="cv cv-luo" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">之乎者也</span><span class="cv-a">罗大佑 · 1982</span></div></button><button type="button" class="t picked" data-tray="u87" title="点击取下《U87》" aria-pressed="true"><div class="cv cv-u87" aria-hidden="true"><span class="cv-n">2005</span><span class="cv-t">U87</span><span class="cv-a">陈奕迅 · 2005</span></div></button><button type="button" class="t picked" data-tray="foryou" title="点击取下《FOR YOU》" aria-pressed="true"><div class="cv cv-foryou" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">FOR YOU</span><span class="cv-a">山下达郎 · 1982</span></div></button><button type="button" class="t picked" data-tray="cherish" title="点击取下《宠爱》" aria-pressed="true"><div class="cv cv-cherish" aria-hidden="true"><span class="cv-n">1995</span><span class="cv-t">宠爱</span><span class="cv-a">张国荣 · 1995</span></div></button><button type="button" class="t picked" data-tray="tsai" title="点击取下《民歌蔡琴》" aria-pressed="true"><div class="cv cv-tsai" aria-hidden="true"><span class="cv-n">1996</span><span class="cv-t">民歌蔡琴</span><span class="cv-a">蔡琴 · 1996</span></div></button><button type="button" class="t picked" data-tray="yanzi" title="点击取下《天黑黑》" aria-pressed="true"><div class="cv cv-yanzi" aria-hidden="true"><span class="cv-n">2000</span><span class="cv-t">天黑黑</span><span class="cv-a">孙燕姿 · 2000</span></div></button></div>
+          </div>
+          <div class="ed-sec">
+            <div class="panel-label">04 · 店主的故事 <small>· 这家店为什么开</small></div>
+            <textarea id="edStory" maxlength="220" placeholder="讲讲这家店为什么开…">店里的第一面墙，是我爸留下的。他走后的那个冬天，我在老房子的储物间里翻出三只纸箱：卡带、CD，还有一台早就转不动的随身听。每一盘盒脊上，都有他用圆珠笔写下的年份。
+
+我舍不得扔，也舍不得卖。索性租下这间小铺子，把它们一张张擦干净、摆上墙。后来，来逛的人也开始把自己的唱片带来，讲他们的故事。这家店，就不只是我的了。</textarea>
+            <div class="ed-hint"><span id="edStoryN">157</span> / 220 字。故事写得越真，来逛店的人越愿意留下。</div>
+          </div>
+        </div>
+        <aside class="pv-card" id="pvCard" style="--sign:#ffb347;--tint:rgba(255,160,70,.38)" aria-label="实时预览">
+          <div class="pv-bar"><i></i><i></i><i></i> store.html?store=azhe <span style="margin-left:auto;color:var(--gold)">实时预览</span></div>
+          <div class="pv-banner" id="pvBanner">
+            <div class="neon" id="pvNeon">阿哲的旧时光唱片行</div>
+            <div class="pv-est">EST. 2026 · 上海 · NO.0117</div>
+          </div>
+          <div class="pv-body">
+            <div class="pv-owner"><div class="avatar av-azhe">哲</div><div><b id="pvOwnerName">阿哲的旧时光唱片行</b><small>店主 阿哲 · 上海</small></div></div>
+            <p class="pv-motto" id="pvMotto">“把 90 年代的声音，留给还愿意按下播放键的人。”</p>
+            <div class="pv-wall" id="pvWall"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div><div class="cv cv-lera" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">乐与怒</span><span class="cv-a">Beyond · 1993</span></div><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div><div class="cv cv-u87" aria-hidden="true"><span class="cv-n">2005</span><span class="cv-t">U87</span><span class="cv-a">陈奕迅 · 2005</span></div><div class="cv cv-luo" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">之乎者也</span><span class="cv-a">罗大佑 · 1982</span></div><div class="cv cv-sweet" aria-hidden="true"><span class="cv-n">1979</span><span class="cv-t">甜蜜蜜</span><span class="cv-a">邓丽君 · 1979</span></div><div class="cv cv-cherish" aria-hidden="true"><span class="cv-n">1995</span><span class="cv-t">宠爱</span><span class="cv-a">张国荣 · 1995</span></div><div class="cv cv-2000" aria-hidden="true"><span class="cv-n">1999</span><span class="cv-t">2000</span><span class="cv-a">朴树 · 1999</span></div><div class="cv cv-tsai" aria-hidden="true"><span class="cv-n">1996</span><span class="cv-t">民歌蔡琴</span><span class="cv-a">蔡琴 · 1996</span></div><div class="cv cv-yanzi" aria-hidden="true"><span class="cv-n">2000</span><span class="cv-t">天黑黑</span><span class="cv-a">孙燕姿 · 2000</span></div><div class="cv cv-foryou" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">FOR YOU</span><span class="cv-a">山下达郎 · 1982</span></div></div>
+            <div class="pv-story" id="pvStory" style="white-space:pre-line">店里的第一面墙，是我爸留下的。他走后的那个冬天，我在老房子的储物间里翻出三只纸箱：卡带、CD，还有一台早就转不动的随身听。每一盘盒脊上，都有他用圆珠笔写下的年份。
+
+我舍不得扔，也舍不得卖。索性租下这间小铺子，把它们一张张擦干净、摆上墙。后来，来逛的人也开始把自己的唱片带来，讲他们的故事。这家店，就不只是我的了。</div>
+            <div class="pv-foot"><span>在仓 <b id="pvCount">12</b> 张</span><span>主题 · <b id="pvTheme">琥珀暖光</b></span><span>访客视角</span></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+        <p>一个以个人唱片店、音乐故事和同好交流为核心的音乐社区。<br>情绪价值优先——音乐背后的故事，才最动人。</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5>逛逛</h5><a href="store.html">唱片店</a><a href="stories.html">音乐故事</a><a href="square.html">同好广场</a><a href="events.html">线下品鉴会</a></div>
+        <div><h5>开一间店</h5><a href="edit.html">装修我的唱片店</a><a href="me.html">我的空间</a><span class="foot-note">前期不做登录注册，游客直接访问</span></div>
+        <div><h5>关于</h5><button type="button" data-info="about">关于我们</button><button type="button" data-info="rules">社区公约</button><button type="button" data-info="feedback">意见反馈</button></div>
+      </div>
+    </div>
+    <div class="wrap foot-bot">
+      <span>© 2026 音乐仓 Music Warehouse · 首期网站</span>
+      <span>平台不参与用户自发线下交易：无支付、无订单、无担保、无物流</span>
+      <span>华语经典切入 · 允许自由展示海外作品 · 首期仅网站 · 无需登录注册</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/edit.js"></script>
+</body>
+</html>
