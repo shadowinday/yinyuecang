@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我的空间 · 音乐仓</title>
+  <meta name="description" content="本机游客（示例角色阿哲）的个人空间：我的店、收藏的唱片、关注店铺、我写的故事与贴纸记录。无登录注册、无交易模块。">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="我的空间 · 音乐仓">
+  <meta property="og:description" content="本机游客（示例角色阿哲）的个人空间：我的店、收藏的唱片、关注店铺、我写的故事与贴纸记录。无登录注册、无交易模块。">
+  <meta property="og:image" content="assets/img/og-cover.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="me">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+      <nav class="nav-links" aria-label="主导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me" class="on" aria-current="page">我的空间</a></nav>
+      <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+      <span class="nav-guest" title="前期不做登录注册，游客直接访问">游客逛店中</span>
+      <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav class="mobile-nav-links" aria-label="移动导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me" class="on" aria-current="page">我的空间</a></nav>
+      <div class="mobile-nav-actions">
+        <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+        <span class="nav-guest">游客逛店中</span>
+        <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+      <div class="me-head">
+        <div class="avatar av-azhe">哲</div>
+        <div>
+          <h2 id="meTitleName">阿哲</h2>
+          <p>上海 · 34 岁 · 店主，也是个爱听歌的人</p>
+        </div>
+        <div class="me-nums">
+          <div><b id="meStatStore">1</b><span>我的店</span></div>
+          <div><b id="meStatFav">8</b><span>收藏</span></div>
+          <div><b id="meStatStories">2</b><span>故事</span></div>
+          <div><b id="meStatStickers">342</b><span>收到贴纸</span></div>
+        </div>
+      </div>
+      <div class="me-tabs chips" id="meTabs" role="tablist" aria-label="我的空间分类">
+        <button class="chip on" type="button" role="tab" aria-selected="true" data-metab="store">我的店</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-metab="fav">我的收藏</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-metab="stories">我的故事</button>
+        <button class="chip" type="button" role="tab" aria-selected="false" data-metab="stickers">贴纸与关注</button>
+      </div>
+
+      <div class="me-panel on" id="me-store" role="tabpanel">
+        <div class="me-store-card" id="meStoreCard">
+          <div style="flex:1;min-width:200px">
+            <div class="neon" id="meStoreName">阿哲的旧时光唱片行</div>
+            <p id="meStoreMotto">“把 90 年代的声音，留给还愿意按下播放键的人。” · 在仓 12 张</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="store.html?store=azhe">进店看看</a>
+          <a class="btn btn-primary btn-sm" href="edit.html">✦ 装修我的店</a>
+        </div>
+        <div class="sec-head" style="margin-top:22px"><h3>我的唱片墙</h3><span class="hint">点击任意一张，查看它的故事</span></div>
+        <div class="me-mini-wall" id="meWall"><a href="album.html?id=kiss&store=azhe" title="《吻别》· 张学友"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div></a><a href="album.html?id=lera&store=azhe" title="《乐与怒》· Beyond"><div class="cv cv-lera" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">乐与怒</span><span class="cv-a">Beyond · 1993</span></div></a><a href="album.html?id=sky&store=azhe" title="《天空》· 王菲"><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div></a><a href="album.html?id=fantasy&store=azhe" title="《范特西》· 周杰伦"><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div></a><a href="album.html?id=u87&store=azhe" title="《U87》· 陈奕迅"><div class="cv cv-u87" aria-hidden="true"><span class="cv-n">2005</span><span class="cv-t">U87</span><span class="cv-a">陈奕迅 · 2005</span></div></a><a href="album.html?id=luo&store=azhe" title="《之乎者也》· 罗大佑"><div class="cv cv-luo" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">之乎者也</span><span class="cv-a">罗大佑 · 1982</span></div></a><a href="album.html?id=sweet&store=azhe" title="《甜蜜蜜》· 邓丽君"><div class="cv cv-sweet" aria-hidden="true"><span class="cv-n">1979</span><span class="cv-t">甜蜜蜜</span><span class="cv-a">邓丽君 · 1979</span></div></a><a href="album.html?id=cherish&store=azhe" title="《宠爱》· 张国荣"><div class="cv cv-cherish" aria-hidden="true"><span class="cv-n">1995</span><span class="cv-t">宠爱</span><span class="cv-a">张国荣 · 1995</span></div></a><a href="album.html?id=2000&store=azhe" title="《我去2000年》· 朴树"><div class="cv cv-2000" aria-hidden="true"><span class="cv-n">1999</span><span class="cv-t">2000</span><span class="cv-a">朴树 · 1999</span></div></a><a href="album.html?id=tsai&store=azhe" title="《民歌蔡琴》· 蔡琴"><div class="cv cv-tsai" aria-hidden="true"><span class="cv-n">1996</span><span class="cv-t">民歌蔡琴</span><span class="cv-a">蔡琴 · 1996</span></div></a><a href="album.html?id=yanzi&store=azhe" title="《天黑黑》· 孙燕姿"><div class="cv cv-yanzi" aria-hidden="true"><span class="cv-n">2000</span><span class="cv-t">天黑黑</span><span class="cv-a">孙燕姿 · 2000</span></div></a><a href="album.html?id=foryou&store=azhe" title="《FOR YOU》· 山下达郎"><div class="cv cv-foryou" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">FOR YOU</span><span class="cv-a">山下达郎 · 1982</span></div></a></div>
+      </div>
+
+      <div class="me-panel" id="me-fav" role="tabpanel">
+        <div class="sec-head"><h3>我收藏的唱片</h3><span class="hint">☆ 收藏 · 想拥有 · 共鸣过的唱片都在这里</span></div>
+        <div class="me-mini-wall" id="meFav" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr))"><a href="album.html?id=sky&store=xiaoman" title="《天空》· 王菲"><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div></a><a href="album.html?id=sweet&store=chenbo" title="《甜蜜蜜》· 邓丽君"><div class="cv cv-sweet" aria-hidden="true"><span class="cv-n">1979</span><span class="cv-t">甜蜜蜜</span><span class="cv-a">邓丽君 · 1979</span></div></a><a href="album.html?id=foryou&store=xiaoman" title="《FOR YOU》· 山下达郎"><div class="cv cv-foryou" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">FOR YOU</span><span class="cv-a">山下达郎 · 1982</span></div></a><a href="album.html?id=fantasy&store=ashu" title="《范特西》· 周杰伦"><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div></a><a href="album.html?id=2000&store=azhe" title="《我去2000年》· 朴树"><div class="cv cv-2000" aria-hidden="true"><span class="cv-n">1999</span><span class="cv-t">2000</span><span class="cv-a">朴树 · 1999</span></div></a><a href="album.html?id=cherish&store=azhe" title="《宠爱》· 张国荣"><div class="cv cv-cherish" aria-hidden="true"><span class="cv-n">1995</span><span class="cv-t">宠爱</span><span class="cv-a">张国荣 · 1995</span></div></a><a href="album.html?id=tsai&store=azhe" title="《民歌蔡琴》· 蔡琴"><div class="cv cv-tsai" aria-hidden="true"><span class="cv-n">1996</span><span class="cv-t">民歌蔡琴</span><span class="cv-a">蔡琴 · 1996</span></div></a><a href="album.html?id=lera&store=azhe" title="《乐与怒》· Beyond"><div class="cv cv-lera" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">乐与怒</span><span class="cv-a">Beyond · 1993</span></div></a></div>
+        <div class="sec-head" style="margin-top:26px"><h3>我关注的店</h3></div>
+        <div class="store-grid" id="meFollows"><a class="store-card reveal" style="--sc:#b18cff;--i:0" href="store.html?store=xiaoman" data-store-link="xiaoman"><div class="sc-mosaic"><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div><div class="cv cv-foryou" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">FOR YOU</span><span class="cv-a">山下达郎 · 1982</span></div><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div><div class="cv cv-tsai" aria-hidden="true"><span class="cv-n">1996</span><span class="cv-t">民歌蔡琴</span><span class="cv-a">蔡琴 · 1996</span></div></div><div class="sc-sign">小满的午夜电台</div><div class="sc-motto">“凌晨一点以后，这里只放慢歌。”</div><div class="sc-foot"><span class="avatar av-xiaoman">满</span><b>小满</b><span>· 在仓 4 张</span><span class="go">进店看看 →</span></div></a><a class="store-card reveal" style="--sc:#3ee0ff;--i:1" href="store.html?store=ashu" data-store-link="ashu"><div class="sc-mosaic"><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div><div class="cv cv-yanzi" aria-hidden="true"><span class="cv-n">2000</span><span class="cv-t">天黑黑</span><span class="cv-a">孙燕姿 · 2000</span></div><div class="cv cv-u87" aria-hidden="true"><span class="cv-n">2005</span><span class="cv-t">U87</span><span class="cv-a">陈奕迅 · 2005</span></div><div class="cv cv-2000" aria-hidden="true"><span class="cv-n">1999</span><span class="cv-t">2000</span><span class="cv-a">朴树 · 1999</span></div></div><div class="sc-sign">阿树的千禧年杂货铺</div><div class="sc-motto">“把 2000 年的夏天，连同塑封一起留住。”</div><div class="sc-foot"><span class="avatar av-ashu">树</span><b>阿树</b><span>· 在仓 4 张</span><span class="go">进店看看 →</span></div></a><a class="store-card reveal" style="--sc:#ffcf6b;--i:2" href="store.html?store=chenbo" data-store-link="chenbo"><div class="sc-mosaic"><div class="cv cv-sweet" aria-hidden="true"><span class="cv-n">1979</span><span class="cv-t">甜蜜蜜</span><span class="cv-a">邓丽君 · 1979</span></div><div class="cv cv-tsai" aria-hidden="true"><span class="cv-n">1996</span><span class="cv-t">民歌蔡琴</span><span class="cv-a">蔡琴 · 1996</span></div><div class="cv cv-cherish" aria-hidden="true"><span class="cv-n">1995</span><span class="cv-t">宠爱</span><span class="cv-a">张国荣 · 1995</span></div><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div></div><div class="sc-sign">陈伯的留声机</div><div class="sc-motto">“歌还是老的好，人还是旧的好。”</div><div class="sc-foot"><span class="avatar av-chenbo">伯</span><b>陈伯</b><span>· 在仓 4 张</span><span class="go">进店看看 →</span></div></a></div>
+      </div>
+
+      <div class="me-panel" id="me-stories" role="tabpanel">
+        <div class="sec-head"><h3>我写的故事</h3><a class="more" href="stories.html?compose=1">✎ 写新故事</a></div>
+        <div class="me-stories" id="meStories"><a class="fi-card" href="stories.html?story=s1" style="margin-top:0"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div><span><b>我爸走后，我把他的卡带全搬来了</b><small>#我爸的磁带 · 2026.12.18 · ♡ 1,286 · 留言 86</small></span></a><a class="fi-card" href="stories.html?story=s2" style="margin-top:0"><div class="cv cv-lera" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">乐与怒</span><span class="cv-a">Beyond · 1993</span></div><span><b>高考前最后一晚，操场上的《海阔天空》</b><small>#第一次听哭 · 2026.12.10 · ♡ 964 · 留言 121</small></span></a></div>
+      </div>
+
+      <div class="me-panel" id="me-stickers" role="tabpanel">
+        <div class="sec-head"><h3>贴纸记录</h3><span class="hint" id="meReceivedTotal">访客贴给我的 · 一共 342 张</span></div>
+        <div class="sticker-log" id="meReceivedStickers"><span class="stk big"><span>✦ 镇店之宝</span> <b>128</b></span><span class="stk"><span>🌙 深夜听哭了</span> <b>86</b></span><span class="stk"><span>📼 我爸也有这盘</span> <b>64</b></span><span class="stk"><span>🔥 爷青回</span> <b>41</b></span><span class="stk"><span>💌 想把这张送给你</span> <b>23</b></span><span class="stk"><span>🪩 千禧年 forever</span> <b>12</b></span></div>
+        <div class="sec-head" style="margin-top:26px"><h3>我贴给别人的</h3><span class="hint">贴纸是最轻的共鸣</span></div>
+        <div class="sticker-log" id="meGivenStickers"><span class="stk"><span>🌙 深夜听哭了 贴给了 小满的午夜电台</span> <b>× 3</b></span><span class="stk"><span>📼 我爸也有这盘 贴给了 阿树的千禧年杂货铺</span> <b>× 2</b></span><span class="stk"><span>✦ 镇店之宝 贴给了 陈伯的留声机</span> <b>× 5</b></span></div>
+        <div class="sec-head" style="margin-top:26px"><h3>我关注的店</h3><span class="hint">关注后会出现在「我的收藏」中</span></div>
+        <div class="follow-list" id="meFollowList"><a class="chip" href="store.html?store=xiaoman">小满的午夜电台</a><a class="chip" href="store.html?store=ashu">阿树的千禧年杂货铺</a><a class="chip" href="store.html?store=chenbo">陈伯的留声机</a></div>
+      </div>
+    </div>
+  </main>
+
+
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+        <p>一个以个人唱片店、音乐故事和同好交流为核心的音乐社区。<br>情绪价值优先——音乐背后的故事，才最动人。</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5>逛逛</h5><a href="store.html">唱片店</a><a href="stories.html">音乐故事</a><a href="square.html">同好广场</a><a href="events.html">线下品鉴会</a></div>
+        <div><h5>开一间店</h5><a href="edit.html">装修我的唱片店</a><a href="me.html">我的空间</a><span class="foot-note">前期不做登录注册，游客直接访问</span></div>
+        <div><h5>关于</h5><button type="button" data-info="about">关于我们</button><button type="button" data-info="rules">社区公约</button><button type="button" data-info="feedback">意见反馈</button></div>
+      </div>
+    </div>
+    <div class="wrap foot-bot">
+      <span>© 2026 音乐仓 Music Warehouse · 首期网站</span>
+      <span>平台不参与用户自发线下交易：无支付、无订单、无担保、无物流</span>
+      <span>华语经典切入 · 允许自由展示海外作品 · 首期仅网站 · 无需登录注册</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/me.js"></script>
+</body>
+</html>

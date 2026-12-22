@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>音乐故事 · 音乐仓</title>
+  <meta name="description" content="杂志感音乐故事列表与沉浸式阅读浮层：按话题筛选，读唱片背后的故事，也可直接写下自己的那一段。">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="音乐故事 · 音乐仓">
+  <meta property="og:description" content="杂志感音乐故事列表与沉浸式阅读浮层：按话题筛选，读唱片背后的故事，也可直接写下自己的那一段。">
+  <meta property="og:image" content="assets/img/og-cover.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="stories">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+      <nav class="nav-links" aria-label="主导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories" class="on" aria-current="page">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me">我的空间</a></nav>
+      <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+      <span class="nav-guest" title="前期不做登录注册，游客直接访问">游客逛店中</span>
+      <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav class="mobile-nav-links" aria-label="移动导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories" class="on" aria-current="page">故事</a><a href="square.html" data-nav="square">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me">我的空间</a></nav>
+      <div class="mobile-nav-actions">
+        <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+        <span class="nav-guest">游客逛店中</span>
+        <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="masthead">
+      <div class="kicker" style="justify-content:center">STORIES · 音乐故事</div>
+      <h2>每张唱片背后，都住着一段人生</h2>
+      <p>读别人的故事，也写下你的那一段。</p>
+      <div class="chips" id="storyChips"><button type="button" class="chip on" data-topic="all" aria-pressed="true">全部</button><button type="button" class="chip" data-topic="dad" aria-pressed="false"># 我爸的磁带</button><button type="button" class="chip" data-topic="cry" aria-pressed="false"># 第一次听哭</button><button type="button" class="chip" data-topic="night" aria-pressed="false"># 深夜</button><button type="button" class="chip" data-topic="y2k" aria-pressed="false"># 千禧年</button><button type="button" class="chip" data-topic="oversea" aria-pressed="false"># 海外寻宝</button><button type="button" class="chip" data-topic="era" aria-pressed="false"># 时代</button></div>
+      <div class="masthead-cta"><button class="btn btn-primary btn-sm" type="button" data-open-story-compose>✎ 写故事</button></div>
+    </div>
+    <div class="wrap" style="padding-bottom:10px">
+      <div id="storyList">
+        <div id="storyLead"><a class="story-lead reveal" href="stories.html?story=s1" data-story="s1"><div class="sl-art"><div class="cv cv-kiss" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">吻别</span><span class="cv-a">张学友 · 1993</span></div></div><div class="sl-copy"><span class="pill gold">#我爸的磁带</span><div class="sl-quote">“我爸走后，我把他的卡带全搬来了”</div><p class="sl-ex">他走后的那个冬天，我在老房子里翻出三只纸箱。每一盘盒脊上，都有他用圆珠笔写下的年份。我舍不得扔，也舍不得卖，索性开了一家店。</p><div class="story-meta"><span class="avatar av-azhe">哲</span><b style="color:var(--text)">阿哲</b><span>· 阿哲的旧时光唱片行</span><span>· ♡ 1,286</span><span>· 4 分钟读完</span></div></div></a></div>
+        <div class="story-grid" id="storyGrid"><a class="story-card reveal" style="--i:0" href="stories.html?story=s2" data-story="s2"><div class="sc-top"><div class="cv cv-lera" aria-hidden="true"><span class="cv-n">1993</span><span class="cv-t">乐与怒</span><span class="cv-a">Beyond · 1993</span></div><div><span class="pill gold" style="margin-bottom:6px">#第一次听哭</span><h4>“高考前最后一晚，操场上的《海阔天空》”</h4></div></div><p class="sc-ex">晚自习下课，我和同桌一人一只耳机，在操场上绕了一圈又一圈。他说等考上大学，一定要去广州听一场 live。</p><div class="story-meta"><span class="avatar av-azhe">哲</span><span>阿哲 · 阿哲的旧时光唱片行</span><span style="margin-left:auto;color:var(--gold)">♡ 964</span></div></a><a class="story-card reveal" style="--i:1" href="stories.html?story=s3" data-story="s3"><div class="sc-top"><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div><div><span class="pill gold" style="margin-bottom:6px">#深夜</span><h4>“失眠的第 37 个夜里，王菲替我关了灯”</h4></div></div><p class="sc-ex">凌晨两点下了节目，房间里安静得能听见冰箱的声音。那段时间，随身听里永远循环着《天空》。</p><div class="story-meta"><span class="avatar av-xiaoman">满</span><span>小满 · 小满的午夜电台</span><span style="margin-left:auto;color:var(--gold)">♡ 1,024</span></div></a><a class="story-card reveal" style="--i:2" href="stories.html?story=s4" data-story="s4"><div class="sc-top"><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div><div><span class="pill gold" style="margin-bottom:6px">#千禧年</span><h4>“复读机、同桌和你：2001 年的范特西”</h4></div></div><p class="sc-ex">复读机名义上用来听英语，实际上大部分时间在放《范特西》。班主任收了三次，我们在操场上唱歌给她听。</p><div class="story-meta"><span class="avatar av-ashu">树</span><span>阿树 · 阿树的千禧年杂货铺</span><span style="margin-left:auto;color:var(--gold)">♡ 876</span></div></a><a class="story-card reveal" style="--i:3" href="stories.html?story=s5" data-story="s5"><div class="sc-top"><div class="cv cv-foryou" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">FOR YOU</span><span class="cv-a">山下达郎 · 1982</span></div><div><span class="pill gold" style="margin-bottom:6px">#海外寻宝</span><h4>“在东京中古店，我替夏夜找到了一张 FOR YOU”</h4></div></div><p class="sc-ex">第一次听到《SPARKLE》，是在凌晨下班的出租车上。窗外高架桥的灯一排排向后退，我突然觉得，这座城市好像也没那么冷。</p><div class="story-meta"><span class="avatar av-xiaoman">满</span><span>小满 · 小满的午夜电台</span><span style="margin-left:auto;color:var(--gold)">♡ 732</span></div></a><a class="story-card reveal" style="--i:0" href="stories.html?story=s6" data-story="s6"><div class="sc-top"><div class="cv cv-luo" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">之乎者也</span><span class="cv-a">罗大佑 · 1982</span></div><div><span class="pill gold" style="margin-bottom:6px">#时代</span><h4>“罗大佑的旧卡带，和我坐过的绿皮火车”</h4></div></div><p class="sc-ex">封面被前任主人用圆珠笔写了「1994.6」。那年夏天我第一次离开家，坐上绿皮火车去北方念书。</p><div class="story-meta"><span class="avatar av-laok">K</span><span>老K · 老K的摇滚修理铺</span><span style="margin-left:auto;color:var(--gold)">♡ 653</span></div></a></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="沉浸式故事阅读">
+    <div class="reader-inner">
+      <button class="reader-close" id="readerClose" type="button">✕ 收起故事</button>
+      <div id="readerContent"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div><div class="kicker">WRITE A STORY</div><h2 id="storyModalTitle">写下你的唱片故事</h2><p>游客可直接写，首期只保存在当前浏览器；发布前会做基础敏感词过滤。</p></div>
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭写故事">✕</button>
+      </div>
+      <form id="storyForm" novalidate>
+        <div class="field"><label for="storyTitle">标题（2–40 字）</label><input id="storyTitle" type="text" maxlength="40" placeholder="例如：那盘卡带陪我坐过的绿皮火车" required></div>
+        <div class="field-row">
+          <div class="field"><label for="storyTopic">话题</label><select id="storyTopic"><option value="dad"># 我爸的磁带</option><option value="cry"># 第一次听哭</option><option value="night"># 深夜</option><option value="y2k"># 千禧年</option><option value="oversea"># 海外寻宝</option><option value="era"># 时代</option></select></div>
+          <div class="field"><label for="storyAlbum">故事里的唱片</label><select id="storyAlbum"><option value="2000">《我去2000年》· 朴树</option><option value="kiss">《吻别》· 张学友</option><option value="lera">《乐与怒》· Beyond</option><option value="sky">《天空》· 王菲</option><option value="fantasy">《范特西》· 周杰伦</option><option value="sweet">《甜蜜蜜》· 邓丽君</option><option value="luo">《之乎者也》· 罗大佑</option><option value="u87">《U87》· 陈奕迅</option><option value="foryou">《FOR YOU》· 山下达郎</option><option value="cherish">《宠爱》· 张国荣</option><option value="tsai">《民歌蔡琴》· 蔡琴</option><option value="yanzi">《天黑黑》· 孙燕姿</option></select></div>
+        </div>
+        <div class="field"><label for="storyBody">正文（至少 10 字，空行分段）</label><textarea id="storyBody" maxlength="1200" placeholder="写下这张唱片和你的故事…" required></textarea><span class="hint">发布前请确认内容原创或已获授权；站内不存放音频。</span></div>
+        <div class="form-error" id="storyFormError" role="alert"></div>
+        <div class="form-actions"><button class="btn btn-primary btn-sm" id="storySubmit" type="submit">发布故事</button><button class="btn btn-ghost btn-sm" type="button" data-close-modal>先不写</button></div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+        <p>一个以个人唱片店、音乐故事和同好交流为核心的音乐社区。<br>情绪价值优先——音乐背后的故事，才最动人。</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5>逛逛</h5><a href="store.html">唱片店</a><a href="stories.html">音乐故事</a><a href="square.html">同好广场</a><a href="events.html">线下品鉴会</a></div>
+        <div><h5>开一间店</h5><a href="edit.html">装修我的唱片店</a><a href="me.html">我的空间</a><span class="foot-note">前期不做登录注册，游客直接访问</span></div>
+        <div><h5>关于</h5><button type="button" data-info="about">关于我们</button><button type="button" data-info="rules">社区公约</button><button type="button" data-info="feedback">意见反馈</button></div>
+      </div>
+    </div>
+    <div class="wrap foot-bot">
+      <span>© 2026 音乐仓 Music Warehouse · 首期网站</span>
+      <span>平台不参与用户自发线下交易：无支付、无订单、无担保、无物流</span>
+      <span>华语经典切入 · 允许自由展示海外作品 · 首期仅网站 · 无需登录注册</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/stories.js"></script>
+</body>
+</html>

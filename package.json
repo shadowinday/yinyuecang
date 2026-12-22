@@ -1,0 +1,13 @@
+{
+  "name": "yinyuecang",
+  "version": "1.0.0",
+  "private": true,
+  "description": "音乐仓 · 首期静态网站（零外部依赖，无需构建即可部署）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "seed": "node scripts/seed.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs",
+    "serve": "python3 -m http.server 4173"
+  }
+}

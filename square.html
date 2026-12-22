@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>同好广场 · 音乐仓</title>
+  <meta name="description" content="音乐仓同好广场：新开的店、新故事、新专辑上墙与同好闲聊。只做评论与贴纸，无私信、无群组、无直播。">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="同好广场 · 音乐仓">
+  <meta property="og:description" content="音乐仓同好广场：新开的店、新故事、新专辑上墙与同好闲聊。只做评论与贴纸，无私信、无群组、无直播。">
+  <meta property="og:image" content="assets/img/og-cover.svg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body data-page="square">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="nav">
+      <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+      <nav class="nav-links" aria-label="主导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square" class="on" aria-current="page">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me">我的空间</a></nav>
+      <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+      <span class="nav-guest" title="前期不做登录注册，游客直接访问">游客逛店中</span>
+      <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <nav class="mobile-nav-links" aria-label="移动导航"><a href="index.html" data-nav="home">首页</a><a href="store.html" data-nav="store">逛店</a><a href="stories.html" data-nav="stories">故事</a><a href="square.html" data-nav="square" class="on" aria-current="page">同好</a><a href="events.html" data-nav="events">活动</a><a href="me.html" data-nav="me">我的空间</a></nav>
+      <div class="mobile-nav-actions">
+        <button class="nav-search" type="button" data-open-search aria-label="搜索专辑、歌手或故事"><svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="4.4" stroke="currentColor" stroke-width="1.4"/><path d="M9.4 9.4L12.6 12.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>搜专辑、歌手，或一段回忆</span></button>
+        <span class="nav-guest">游客逛店中</span>
+        <a class="nav-cta" href="edit.html">✦ 开我的店</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+      <div class="ev-hero">
+        <div>
+          <div class="kicker">COMMUNITY SQUARE</div>
+          <h2>同好广场 <span class="grad-text">·</span> 这里正在发生</h2>
+          <p>新开的店、新写的故事、刚被贴上墙的唱片——都在这儿。首期以动态、话题和评论为主，不做私信和群组。</p>
+        </div>
+      </div>
+      <div class="sq-grid">
+        <div>
+          <div class="composer">
+            <span class="avatar av-azhe">哲</span>
+            <button class="fake-input" id="fakeComposer" type="button">今天，你的唱片在听什么？</button>
+            <a class="pill gold" href="stories.html?compose=1">✎ 写故事</a>
+            <button class="pill pink" type="button" data-open-post="album">📷 晒唱片</button>
+          </div>
+          <div class="sq-tabs chips" id="sqTabs">
+            <button class="chip on" type="button" data-sq="all" aria-pressed="true">全部</button>
+            <button class="chip" type="button" data-sq="store" aria-pressed="false">新开的店</button>
+            <button class="chip" type="button" data-sq="story" aria-pressed="false">新故事</button>
+            <button class="chip" type="button" data-sq="album" aria-pressed="false">新专辑上墙</button>
+            <button class="chip" type="button" data-sq="talk" aria-pressed="false">同好闲聊</button>
+          </div>
+          <div id="sqFeed"><article class="feed-item" data-sq-item="store" data-feed-id="f1"><div class="fi-head"><span class="avatar av-ashu">树</span><span><b>阿树</b> 开了一家新店 <b class="grad-text">阿树的千禧年杂货铺</b></span><span class="time">12 分钟前</span></div><div class="fi-body"><p>坐标广州。店里的第一面墙，留给 2001 年的那个夏天。欢迎来逛，空手来也欢迎。</p><a class="fi-card" href="store.html?store=ashu"><div class="cv cv-fantasy" aria-hidden="true"><span class="cv-n">2001</span><span class="cv-t">范特西</span><span class="cv-a">周杰伦 · 2001</span></div><span><b>阿树的千禧年杂货铺</b><small>“把 2000 年的夏天，连同塑封一起留住。”</small></span></a></div><div class="fi-acts"><button type="button" class="" data-feed-like="f1">✦ 贴贴纸 26</button><button type="button" data-feed-comment-toggle="f1">💬 留言 9</button><button type="button" data-feed-share="f1">↗ 分享</button></div><div class="fi-comments" id="fiComments-f1" data-feed-comments="f1"><div class="fi-comment-list" data-feed-comment-list="f1"><div class="fi-comment"><span class="avatar av-xiaoman">满</span><p><b style="color:var(--text);font-size:12px">小满</b><small>8 分钟前</small><br>第一面墙就留给千禧年，懂你。</p></div></div><div class="fi-comment-form"><input type="text" maxlength="200" placeholder="说点什么…（只做评论与贴纸）" aria-label="评论动态" data-feed-comment-input="f1"><button type="button" class="btn btn-primary btn-sm" data-feed-comment-send="f1">评论</button></div></div></article><article class="feed-item" data-sq-item="story" data-feed-id="f2"><div class="fi-head"><span class="avatar av-xiaoman">满</span><span><b>小满</b> 写了一个新故事</span><span class="time">1 小时前</span></div><div class="fi-body"><a class="fi-card" href="stories.html?story=s3"><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div><span><b>失眠的第 37 个夜里，王菲替我关了灯</b><small>#深夜 · 4 分钟读完 · ♡ 1,024</small></span></a></div><div class="fi-acts"><button type="button" class="" data-feed-like="f2">♡ 共鸣 1,024</button><button type="button" data-feed-comment-toggle="f2">💬 留言 86</button><button type="button" class="" data-feed-fav-story="s3">☆ 收藏</button><button type="button" data-feed-share="f2">↗ 分享</button></div><div class="fi-comments" id="fiComments-f2" data-feed-comments="f2"><div class="fi-comment-list" data-feed-comment-list="f2"><div class="fi-comment-empty">还没有评论，来说两句吧。</div></div><div class="fi-comment-form"><input type="text" maxlength="200" placeholder="说点什么…（只做评论与贴纸）" aria-label="评论动态" data-feed-comment-input="f2"><button type="button" class="btn btn-primary btn-sm" data-feed-comment-send="f2">评论</button></div></div></article><article class="feed-item" data-sq-item="album" data-feed-id="f3"><div class="fi-head"><span class="avatar av-chenbo">伯</span><span><b>陈伯</b> 把一张唱片请上了唱片墙</span><span class="time">2 小时前</span></div><div class="fi-body"><p>《甜蜜蜜》上墙了。这张黑胶陪了我三十多年，现在放在店里，谁想听，我都愿意放给他听。</p><a class="fi-card" href="album.html?id=sweet&store=chenbo"><div class="cv cv-sweet" aria-hidden="true"><span class="cv-n">1979</span><span class="cv-t">甜蜜蜜</span><span class="cv-a">邓丽君 · 1979</span></div><span><b>《甜蜜蜜》· 邓丽君</b><small>陈伯的留声机 · 黑胶 · 可交流</small></span></a></div><div class="fi-acts"><button type="button" class="" data-feed-like="f3">✦ 贴贴纸 43</button><button type="button" data-feed-comment-toggle="f3">💬 留言 5</button><button type="button" data-feed-share="f3">↗ 分享</button></div><div class="fi-comments" id="fiComments-f3" data-feed-comments="f3"><div class="fi-comment-list" data-feed-comment-list="f3"><div class="fi-comment-empty">还没有评论，来说两句吧。</div></div><div class="fi-comment-form"><input type="text" maxlength="200" placeholder="说点什么…（只做评论与贴纸）" aria-label="评论动态" data-feed-comment-input="f3"><button type="button" class="btn btn-primary btn-sm" data-feed-comment-send="f3">评论</button></div></div></article><article class="feed-item" data-sq-item="talk" data-feed-id="f4"><div class="fi-head"><span class="avatar av-laok">K</span><span><b>老K</b> 发了一条动态</span><span class="time">3 小时前</span></div><div class="fi-body"><p>今天修好一台 1987 年的随身听，顺便把《乐与怒》从头听到尾。A 面有点掉磁，可《海阔天空》前奏一响，还是起了一身鸡皮疙瘩。谁手里还有能用的随身听？来广场聊聊。#Beyond</p></div><div class="fi-acts"><button type="button" class="" data-feed-like="f4">♡ 共鸣 57</button><button type="button" data-feed-comment-toggle="f4">💬 留言 13</button><button type="button" data-search-tag="#Beyond"># 参与话题</button><button type="button" data-feed-share="f4">↗ 分享</button></div><div class="fi-comments" id="fiComments-f4" data-feed-comments="f4"><div class="fi-comment-list" data-feed-comment-list="f4"><div class="fi-comment"><span class="avatar av-azhe">哲</span><p><b style="color:var(--text);font-size:12px">阿哲</b><small>2 小时前</small><br>我这儿还有一台能转的，改天拿来给你看看。</p></div></div><div class="fi-comment-form"><input type="text" maxlength="200" placeholder="说点什么…（只做评论与贴纸）" aria-label="评论动态" data-feed-comment-input="f4"><button type="button" class="btn btn-primary btn-sm" data-feed-comment-send="f4">评论</button></div></div></article><article class="feed-item" data-sq-item="story" data-feed-id="f5"><div class="fi-head"><span class="avatar av-laok">K</span><span><b>老K</b> 写了一个新故事</span><span class="time">昨天</span></div><div class="fi-body"><a class="fi-card" href="stories.html?story=s6"><div class="cv cv-luo" aria-hidden="true"><span class="cv-n">1982</span><span class="cv-t">之乎者也</span><span class="cv-a">罗大佑 · 1982</span></div><span><b>罗大佑的旧卡带，和我坐过的绿皮火车</b><small>#时代 · 5 分钟读完 · ♡ 653</small></span></a></div><div class="fi-acts"><button type="button" class="" data-feed-like="f5">♡ 共鸣 653</button><button type="button" data-feed-comment-toggle="f5">💬 留言 41</button><button type="button" class="" data-feed-fav-story="s6">☆ 收藏</button><button type="button" data-feed-share="f5">↗ 分享</button></div><div class="fi-comments" id="fiComments-f5" data-feed-comments="f5"><div class="fi-comment-list" data-feed-comment-list="f5"><div class="fi-comment-empty">还没有评论，来说两句吧。</div></div><div class="fi-comment-form"><input type="text" maxlength="200" placeholder="说点什么…（只做评论与贴纸）" aria-label="评论动态" data-feed-comment-input="f5"><button type="button" class="btn btn-primary btn-sm" data-feed-comment-send="f5">评论</button></div></div></article><article class="feed-item" data-sq-item="store" data-feed-id="f6"><div class="fi-head"><span class="avatar av-xiaoman">满</span><span><b>小满</b> 开了一家新店 <b class="grad-text">小满的午夜电台</b></span><span class="time">昨天</span></div><div class="fi-body"><p>成都的夜猫子们，凌晨一点以后来。这里只放慢歌，只聊旧唱片。</p><a class="fi-card" href="store.html?store=xiaoman"><div class="cv cv-sky" aria-hidden="true"><span class="cv-n">1994</span><span class="cv-t">天空</span><span class="cv-a">王菲 · 1994</span></div><span><b>小满的午夜电台</b><small>“凌晨一点以后，这里只放慢歌。”</small></span></a></div><div class="fi-acts"><button type="button" class="" data-feed-like="f6">✦ 贴贴纸 31</button><button type="button" data-feed-comment-toggle="f6">💬 留言 6</button><button type="button" data-feed-share="f6">↗ 分享</button></div><div class="fi-comments" id="fiComments-f6" data-feed-comments="f6"><div class="fi-comment-list" data-feed-comment-list="f6"><div class="fi-comment-empty">还没有评论，来说两句吧。</div></div><div class="fi-comment-form"><input type="text" maxlength="200" placeholder="说点什么…（只做评论与贴纸）" aria-label="评论动态" data-feed-comment-input="f6"><button type="button" class="btn btn-primary btn-sm" data-feed-comment-send="f6">评论</button></div></div></article></div>
+        </div>
+        <aside>
+          <div class="side-card">
+            <h4><i>#</i>话题广场</h4>
+            <button class="topic" type="button" data-search-tag="#我的第一张华语专辑"><span><em>#</em>我的第一张华语专辑</span><b>1.2k</b></button><button class="topic" type="button" data-search-tag="#Beyond"><span><em>#</em>Beyond</span><b>856</b></button><button class="topic" type="button" data-search-tag="#王菲"><span><em>#</em>王菲</span><b>734</b></button><button class="topic" type="button" data-search-tag="#我爸的磁带"><span><em>#</em>我爸的磁带</span><b>612</b></button><button class="topic" type="button" data-search-tag="#千禧年"><span><em>#</em>千禧年</span><b>508</b></button><button class="topic" type="button" data-search-tag="#CityPop · 海外作品"><span><em>#</em>CityPop · 海外作品</span><b>321</b></button>
+          </div>
+          <div class="side-card">
+            <h4>本周活跃店主</h4>
+            <a class="rank" href="store.html?store=azhe"><span class="avatar av-azhe">哲</span><span><b>阿哲</b><small>阿哲的旧时光唱片行</small></span><span class="no">01</span></a><a class="rank" href="store.html?store=xiaoman"><span class="avatar av-xiaoman">满</span><span><b>小满</b><small>小满的午夜电台</small></span><span class="no">02</span></a><a class="rank" href="store.html?store=ashu"><span class="avatar av-ashu">树</span><span><b>阿树</b><small>阿树的千禧年杂货铺</small></span><span class="no">03</span></a><a class="rank" href="store.html?store=chenbo"><span class="avatar av-chenbo">伯</span><span><b>陈伯</b><small>陈伯的留声机</small></span><span class="no">04</span></a>
+          </div>
+          <div class="side-event">
+            <span class="pill gold">活动预告</span>
+            <b>《吻别》三十三周年 · 冬夜黑胶试听夜</b>
+            <small>2027.01.16 · 上海 · 限量 60 席</small>
+            <a class="btn btn-ghost btn-sm" style="height:32px;font-size:12px" href="events.html">查看详情 →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><div class="kicker">SHARE</div><h2 id="postModalTitle">发一条动态</h2><p>首期只支持评论与贴纸；动态保存在当前浏览器，发布前做基础敏感词过滤。</p></div>
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭发动态">✕</button>
+      </div>
+      <form id="postForm" novalidate>
+        <div class="field"><label for="postType">动态类型</label><select id="postType"><option value="talk">同好闲聊</option><option value="album">新专辑上墙</option></select></div>
+        <div class="field" id="postAlbumField" hidden><label for="postAlbum">选择一张唱片</label><select id="postAlbum"><option value="2000">《我去2000年》· 朴树</option><option value="kiss">《吻别》· 张学友</option><option value="lera">《乐与怒》· Beyond</option><option value="sky">《天空》· 王菲</option><option value="fantasy">《范特西》· 周杰伦</option><option value="sweet">《甜蜜蜜》· 邓丽君</option><option value="luo">《之乎者也》· 罗大佑</option><option value="u87">《U87》· 陈奕迅</option><option value="foryou">《FOR YOU》· 山下达郎</option><option value="cherish">《宠爱》· 张国荣</option><option value="tsai">《民歌蔡琴》· 蔡琴</option><option value="yanzi">《天黑黑》· 孙燕姿</option></select></div>
+        <div class="field"><label for="postText">想说的话（闲聊至少 4 字；晒唱片可留一句手记）</label><textarea id="postText" maxlength="400" placeholder="今天，你的唱片在听什么？"></textarea></div>
+        <div class="form-error" id="postError" role="alert"></div>
+        <div class="form-actions"><button class="btn btn-primary btn-sm" id="postSubmit" type="submit">发布动态</button><button class="btn btn-ghost btn-sm" type="button" data-close-modal>取消</button></div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <a class="logo" href="index.html" aria-label="音乐仓首页"><span class="mark" aria-hidden="true"></span>音乐<em>仓</em></a>
+        <p>一个以个人唱片店、音乐故事和同好交流为核心的音乐社区。<br>情绪价值优先——音乐背后的故事，才最动人。</p>
+      </div>
+      <div class="foot-cols">
+        <div><h5>逛逛</h5><a href="store.html">唱片店</a><a href="stories.html">音乐故事</a><a href="square.html">同好广场</a><a href="events.html">线下品鉴会</a></div>
+        <div><h5>开一间店</h5><a href="edit.html">装修我的唱片店</a><a href="me.html">我的空间</a><span class="foot-note">前期不做登录注册，游客直接访问</span></div>
+        <div><h5>关于</h5><button type="button" data-info="about">关于我们</button><button type="button" data-info="rules">社区公约</button><button type="button" data-info="feedback">意见反馈</button></div>
+      </div>
+    </div>
+    <div class="wrap foot-bot">
+      <span>© 2026 音乐仓 Music Warehouse · 首期网站</span>
+      <span>平台不参与用户自发线下交易：无支付、无订单、无担保、无物流</span>
+      <span>华语经典切入 · 允许自由展示海外作品 · 首期仅网站 · 无需登录注册</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/square.js"></script>
+</body>
+</html>
