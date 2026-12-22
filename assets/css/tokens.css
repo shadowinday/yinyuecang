@@ -1,0 +1,35 @@
+/* 音乐仓 · 设计令牌（颜色 / 字体 / 圆角 / 动效 / 布局） */
+:root {
+  --bg: #07070d;
+  --bg2: #0d0d1a;
+  --panel: #10101c;
+  --surf: rgba(255, 255, 255, .045);
+  --surf2: rgba(255, 255, 255, .085);
+  --line: rgba(255, 255, 255, .1);
+  --line2: rgba(255, 255, 255, .2);
+  --text: #f6f1e7;
+  --muted: #a6a2b8;
+  --dim: #726e88;
+  --gold: #ffc56b;
+  --amber: #ff8a3d;
+  --pink: #ff3d81;
+  --violet: #7b5cff;
+  --cyan: #3ee0ff;
+  --green: #3fd18b;
+  --red: #ff5f57;
+  --grad: linear-gradient(100deg, #ffd479 0%, #ff9a45 28%, #ff3d81 60%, #8b6bff 100%);
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --maxw: 1320px;
+  --nav-h: 64px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(.2, .75, .25, 1);
+  --ease-spring: cubic-bezier(.2, .8, .2, 1);
+}
+@media (min-width: 1500px) {
+  :root { --maxw: 1400px; }
+}
